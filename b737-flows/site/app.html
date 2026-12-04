@@ -90,6 +90,13 @@ body.print .txt { max-width: none; padding: 0; }
 body.print .st, body.print .bx { break-inside: avoid; }
 .cheat{border-collapse:collapse;width:100%;font-size:15px}.cheat td{padding:4px 8px;border-bottom:1px solid #e3e7ef;vertical-align:top}.cheat .n{display:inline-block;min-width:26px;padding:1px 6px;border-radius:12px;color:#fff;font-weight:700;font-size:12px;text-align:center}.cheat .v{color:#c0262d;font-weight:800;white-space:nowrap}.cheat .k{color:#1d3f8f;font-weight:800}.cheat .x{font-style:italic;color:#22324f}.cheat .C{background:#fff4d6}.cheat .W{background:#fde8e8}.cheat .stg{background:#0b1f3f;color:#ffe27a;font-weight:800;padding:5px 10px}.cheat .p{color:#7a869e;font-size:12px;white-space:nowrap}
 .pbar button.on{background:#ffe27a}
+.mapcard{margin:14px auto;max-width:1200px;background:#fff;border:3px solid #111;border-radius:10px;padding:14px 18px;font-size:15px}
+.mapcard .mc-t{font-size:20px;font-weight:700;color:#0b1f3f;margin-bottom:8px}
+.mapcard .mc-h{font-weight:700;color:#0b1f3f;margin:8px 0 4px}.mapcard .mc-h small{font-weight:400;color:#44526e}.mapcard .mc-ck{color:#2e9e55}
+.mapcard ul{margin:0 0 0 20px}.mapcard .mc-box li{color:#a86400}.mapcard .mc-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mapcard .mc-pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 16px}.mapcard .mc-pts .mc-h{grid-column:1/-1}
+.mapcard .mc-pt{border-left:3px solid #d62828;padding-left:8px}.mapcard .mc-pt b{color:#1d3f8f}.mapcard .mc-pt li{color:#d62828}.mapcard .mc-pt small{color:#7a869e}
+@media(max-width:700px){.mapcard .mc-cols{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -800,16 +807,30 @@ function hlText(x, y, txt, fs) {
   fs = fs || 28; var w = txt.length * fs * .53 + 24;
   return '<rect class="hlr" x="' + x + '" y="' + (y - fs * .95) + '" width="' + w + '" height="' + (fs * 1.35) + '" rx="6" fill="#ffe27a"/><text x="' + (x + 12) + '" y="' + y + '" font-size="' + fs + '" font-weight="600" fill="#0b1f3f">' + esc(txt) + '</text>';
 }
+/* type filter for map lines: "CL:..." / "NG:..." */
+function mline(s, t) { var m = /^(CL|NG):/.exec(s); if (!m) return s; return m[1] === t ? s.slice(3) : null; }
+var MWHO = { PF: '#7b2cbf', PM: '#0f8b8d', C: '#d4570b', FO: '#1d5fd6', 'F/O': '#1d5fd6', B: '#0b8a5a', 'C/FO': '#0b8a5a', 'C, FO': '#0b8a5a' };
+/* text with coloured (PF)/(PM)/(C)/(FO) tags */
+function mtspans(s, col) {
+  return esc(s).replace(/\((PF|PM|C|FO|F\/O|B|C\/FO|C, FO)\)/g, function (m, w) { return '<tspan fill="' + (MWHO[w] || col) + '" font-weight="700">(' + w + ')</tspan>'; });
+}
+function mtw(s, fs) { return s.length * fs * .56; }
 function mapSVG(t) {
-  var o = [];
+  var o = [], GD = M.GDY;
   o.push('<rect width="' + M.W + '" height="' + M.H + '" fill="#fbfbf7"/>');
-  o.push('<text x="60" y="110" font-size="62" font-weight="700" fill="#0b1f3f">737 ' + (t === 'CL' ? 'Classic' : 'NG') + ' · Normal Procedures</text><text x="62" y="158" font-size="27" fill="#44526e">OM-B SCAT, Issue 06 Rev 01 · процедуры 2.2 и точки 2.3.2 · нажмите на процедуру</text>');
-  o.push('<path d="M1600 2010 L1600 2250 L3350 2250 L4000 1500 L4000 300 L2900 300 L2050 1150 L1350 1150 L1350 420" fill="none" stroke="#1d3f8f" stroke-width="7" stroke-linejoin="round"/>');
-  o.push('<line x1="2450" y1="2250" x2="3350" y2="2250" stroke="#7a4a1e" stroke-width="22" stroke-linecap="round"/><text x="3360" y="2300" font-size="22" fill="#7a4a1e">RWY (takeoff)</text>');
-  o.push('<line x1="1350" y1="1150" x2="2050" y2="1150" stroke="#7a4a1e" stroke-width="22" stroke-linecap="round"/><text x="1360" y="1200" font-size="22" fill="#7a4a1e">RWY (landing)</text>');
-  o.push('<path d="M2060 1140 C 2200 1060, 2300 1020, 2380 1000" fill="none" stroke="#1d3f8f" stroke-width="5" stroke-dasharray="16 12"/>');
-  var plane = '<g transform="translate(1520 1300)"><path d="M0 40 Q 20 10 90 10 L300 10 Q 330 10 340 30 Q 330 52 300 54 L60 54 Q 10 54 0 40Z" fill="#53c6f0" stroke="#0b1f3f" stroke-width="4"/><path d="M40 12 L10 -40 L40 -40 L90 12Z" fill="#53c6f0" stroke="#0b1f3f" stroke-width="4"/><path d="M150 40 L120 90 L170 90 L210 40Z" fill="#3aa9d6" stroke="#0b1f3f" stroke-width="3"/><line x1="-20" y1="100" x2="420" y2="100" stroke="#7a4a1e" stroke-width="5"/><text x="360" y="88" font-size="30" font-style="italic" fill="#5a3ea8">Stand</text></g>';
-  o.push(plane);
+  o.push('<text x="60" y="110" font-size="62" font-weight="700" fill="#0b1f3f">737 ' + (t === 'CL' ? 'Classic' : 'NG') + ' · Normal Procedures</text><text x="62" y="158" font-size="27" fill="#44526e">OM-B SCAT, Issue 06 Rev 01 · 2.2, 2.3.2 Callouts, 3.8 Schemes · нажмите на процедуру</text>');
+  o.push('<text x="62" y="200" font-size="22" fill="#44526e"><tspan fill="#d62828" font-weight="700">красное</tspan> — что делать/говорить в точке · <tspan fill="#c47a00" font-weight="700">рамка</tspan> — что сделать руками в процедуре · <tspan fill="#2e9e55" font-weight="700">→ checklist</tspan> · <tspan fill="#7b2cbf" font-weight="700">(PF)</tspan> <tspan fill="#0f8b8d" font-weight="700">(PM)</tspan> <tspan fill="#d4570b" font-weight="700">(C)</tspan> <tspan fill="#1d5fd6" font-weight="700">(FO)</tspan> <tspan fill="#0b8a5a" font-weight="700">(B)</tspan>=оба</text>');
+  o.push('<path d="' + M.path + '" fill="none" stroke="#1d3f8f" stroke-width="7" stroke-linejoin="round"/>');
+  o.push('<line x1="2450" y1="' + M.RY + '" x2="3800" y2="' + M.RY + '" stroke="#7a4a1e" stroke-width="22" stroke-linecap="round"/><text x="3810" y="' + (M.RY + 50) + '" font-size="22" fill="#7a4a1e">RWY (takeoff)</text>');
+  o.push('<line x1="1500" y1="1950" x2="2300" y2="1950" stroke="#7a4a1e" stroke-width="22" stroke-linecap="round"/><text x="1380" y="1990" font-size="22" fill="#7a4a1e">RWY (landing)</text>');
+  o.push('<text x="4720" y="640" font-size="30" font-weight="700" fill="#1d3f8f">TOC · cruise</text><text x="3470" y="630" font-size="30" font-weight="700" fill="#1d3f8f" text-anchor="end">TOD</text>');
+  o.push('<text x="2370" y="1120" font-size="19" fill="#1d3f8f" transform="rotate(-47 2370 1120)">ILS: OM-B 3.8 схема 9 (стр. 3-30) + 2.2.41</text>');
+  M.levels.forEach(function (l) { o.push('<line x1="' + l.x1 + '" y1="' + l.y + '" x2="' + l.x2 + '" y2="' + l.y + '" stroke="#1d3f8f" stroke-width="4"/><text x="' + (l.x2 + 10) + '" y="' + (l.y + 10) + '" font-size="28" font-weight="700" fill="#1d3f8f">' + esc(l.t) + '</text>'); });
+  /* go-around branch from DA */
+  o.push('<path d="M2335 1912 C 2460 2020, 2600 2150, 2750 2190" fill="none" stroke="#1d3f8f" stroke-width="5" stroke-dasharray="16 12"/>');
+  /* ---------- ground part (shifted by GDY) ---------- */
+  o.push('<g transform="translate(0 ' + GD + ')">');
+  o.push('<g transform="translate(1520 1300)"><path d="M0 40 Q 20 10 90 10 L300 10 Q 330 10 340 30 Q 330 52 300 54 L60 54 Q 10 54 0 40Z" fill="#53c6f0" stroke="#0b1f3f" stroke-width="4"/><path d="M40 12 L10 -40 L40 -40 L90 12Z" fill="#53c6f0" stroke="#0b1f3f" stroke-width="4"/><path d="M150 40 L120 90 L170 90 L210 40Z" fill="#3aa9d6" stroke="#0b1f3f" stroke-width="3"/><line x1="-20" y1="100" x2="420" y2="100" stroke="#7a4a1e" stroke-width="5"/><text x="360" y="88" font-size="30" font-style="italic" fill="#5a3ea8">Stand</text></g>');
   var slots = [[40, 1240], [470, 1240], [900, 1240], [40, 1560], [470, 1560], [900, 1560], [40, 1880], [470, 1880], [900, 1880], [40, 2200], [470, 2200], [900, 2200]];
   M.ground.forEach(function (g, i) {
     var y = 1470 + i * 54, x = 1500, cx = slots[i][0], cy = slots[i][1];
@@ -831,22 +852,93 @@ function mapSVG(t) {
     if (!inner) inner = '<text x="' + (cx + 200) + '" y="' + (cy + 165) + '" text-anchor="middle" font-size="20" fill="#7a869e">flow — на следующем этапе</text>';
     o.push('<g class="node" data-id="' + g.id + '"><rect x="' + cx + '" y="' + cy + '" width="400" height="290" rx="16" fill="#fff" stroke="#c8d0de" stroke-width="2"/><text x="' + (cx + 14) + '" y="' + (cy + 36) + '" font-size="25" font-weight="700" fill="#d62828">' + esc(g.t.replace(/ Procedure| – Captain and First Officer/g, '').slice(0, 30)) + '</text>' + inner + '<text x="' + (cx + 14) + '" y="' + (cy + 282) + '" font-size="16" fill="#44526e">OM-B ' + g.sec + ' · стр. ' + g.ch + ' (PDF ' + pdf(g.ch) + ')</text></g>');
   });
-  M.flight.forEach(function (f) {
-    var bx = f.box[0], by = f.box[1], bw = 400, bh = f.bh || 150;
-    o.push('<path d="M' + f.x + ' ' + f.y + ' C ' + f.x + ' ' + ((f.y + by) / 2) + ', ' + (bx + bw / 2) + ' ' + ((f.y + by) / 2) + ', ' + (bx + bw / 2) + ' ' + (by + (by > f.y ? 0 : bh)) + '" fill="none" stroke="#3fb96a" stroke-width="5"/>');
-    o.push('<g class="node" data-id="' + f.id + '"><rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="10" fill="#fff" stroke="#0b1f3f" stroke-width="3"/><text x="' + (bx + 16) + '" y="' + (by + 40) + '" font-size="24" font-weight="700" fill="#0b1f3f">' + esc(f.t) + '</text><text x="' + (bx + 16) + '" y="' + (by + 74) + '" font-size="18" fill="#44526e">OM-B ' + f.sec + ' · стр. ' + f.ch + ' (PDF ' + pdf(f.ch) + ')</text>' + (f.ck ? '<text x="' + (bx + 16) + '" y="' + (by + (bh < 150 ? 102 : 108)) + '" font-size="17" fill="#2e9e55" font-weight="600">checklist: ' + esc(f.ck) + '</text>' : '') + '</g>');
-    o.push('<g class="node" data-id="' + f.id + '"><circle cx="' + f.x + '" cy="' + f.y + '" r="11" fill="#0b1f3f"/>' + hlText(f.x + (f.lx || 22), f.y + (f.ly || -18), f.t.replace(' (7 видов захода)', ''), 24) + '</g>');
+  o.push('</g>');
+  /* ---------- 3.8 scheme insets ---------- */
+  M.schemes.forEach(function (s) {
+    var fs = 22, lh = 30, w = 40 + Math.max.apply(null, s.items.map(function (x) { return mtw(x, fs); })), h = 70 + s.items.length * lh;
+    o.push('<g><rect x="' + s.x + '" y="' + s.y + '" width="' + w + '" height="' + h + '" rx="12" fill="#fff" stroke="#1d3f8f" stroke-width="3" stroke-dasharray="10 6"/><text x="' + (s.x + 18) + '" y="' + (s.y + 38) + '" font-size="24" font-weight="700" fill="#1d3f8f">OM-B 3.8 схема ' + s.n + ' · ' + esc(s.t) + ' · стр. ' + s.s + '</text>' +
+      s.items.map(function (x, i) { return '<text x="' + (s.x + 22) + '" y="' + (s.y + 72 + i * lh) + '" font-size="' + fs + '" fill="#d62828">' + mtspans(x, '#d62828') + '</text>'; }).join('') + '</g>');
   });
-  M.points.forEach(function (p) {
-    var L = p.L || 46, tx = p.x, ty = p.y, an = 'start', lx = p.x, ly = p.y;
-    if (p.side === 't') { ly = p.y - L; ty = ly - 10; an = 'middle'; }
-    if (p.side === 'b') { ly = p.y + L; ty = ly + 26; an = 'middle'; }
-    if (p.side === 'l') { lx = p.x - L; tx = lx - 8; an = 'end'; ty = p.y + 7; }
-    if (p.side === 'r') { lx = p.x + L; tx = lx + 8; ty = p.y + 7; }
-    var t2 = p.t.length > 60 ? p.t.slice(0, 58) + '…' : p.t;
-    o.push('<g><title>' + esc(p.t) + ' — OM-B 2.3.2, стр. ' + p.ch + '</title><circle cx="' + p.x + '" cy="' + p.y + '" r="8" fill="#d62828"/><line x1="' + p.x + '" y1="' + p.y + '" x2="' + lx + '" y2="' + ly + '" stroke="#d62828" stroke-width="3"/><text x="' + tx + '" y="' + ty + '" font-size="21" fill="#d62828" text-anchor="' + an + '">' + esc(t2) + '</text></g>');
+  /* ---------- procedure nodes + boxes ---------- */
+  M.flight.forEach(function (f) {
+    var lx = f.x + (f.lx || 22), ly = f.y + (f.ly || -18), title = f.t, lw = title.length * 26 * .53 + 24;
+    if (f.box) { // simple title box (taxi / before takeoff)
+      var bx = f.box[0], by = f.box[1], bw = 400, bh = 150;
+      o.push('<path d="M' + f.x + ' ' + f.y + ' C ' + f.x + ' ' + ((f.y + by) / 2) + ', ' + (bx + bw / 2) + ' ' + ((f.y + by) / 2) + ', ' + (bx + bw / 2) + ' ' + by + '" fill="none" stroke="#3fb96a" stroke-width="5"/>');
+      o.push('<g class="node" data-id="' + f.id + '"><rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="10" fill="#fff" stroke="#0b1f3f" stroke-width="3"/><text x="' + (bx + 16) + '" y="' + (by + 40) + '" font-size="24" font-weight="700" fill="#0b1f3f">' + esc(f.t) + '</text><text x="' + (bx + 16) + '" y="' + (by + 74) + '" font-size="18" fill="#44526e">OM-B ' + f.sec + ' · стр. ' + f.ch + ' (PDF ' + pdf(f.ch) + ')</text>' + (f.ck ? '<text x="' + (bx + 16) + '" y="' + (by + 108) + '" font-size="17" fill="#2e9e55" font-weight="600">checklist: ' + esc(f.ck) + '</text>' : '') + '</g>');
+    }
+    var id = f.sub || f.id;
+    if (f.bx) {
+      var fs = 22, lh = 30, cols = f.cols ? f.cols.map(function (c) { return { h: c.h, items: c.items.map(function (x) { return mline(x, t); }).filter(function (x) { return x !== null; }) }; }) : [{ items: f.items.map(function (x) { return mline(x, t); }).filter(function (x) { return x !== null; }) }];
+      var cw = cols.map(function (c) { return 30 + Math.max.apply(null, c.items.map(function (x) { return mtw(x, fs); }).concat([60])); });
+      var rows = Math.max.apply(null, cols.map(function (c) { return c.items.length + (c.h ? 1 : 0); }));
+      var bx = f.bx[0], by = f.bx[1], bw = cw.reduce(function (a, b) { return a + b; }, 0) + 30, bh = 66 + rows * lh;
+      var cx = Math.max(bx, Math.min(bx + bw, f.x)), cy = Math.max(by, Math.min(by + bh, f.y));
+      if (f.x > bx && f.x < bx + bw) cy = f.y < by ? by : by + bh; else if (f.y > by && f.y < by + bh) cx = f.x < bx ? bx : bx + bw; else { cx = f.x < bx ? bx : bx + bw; cy = by + 40; }
+      o.push('<path d="M' + f.x + ' ' + f.y + ' Q ' + ((f.x + cx) / 2) + ' ' + Math.min(f.y, cy) + ' ' + cx + ' ' + cy + '" fill="none" stroke="#3fb96a" stroke-width="5"/>');
+      var g = '<g class="node" data-id="' + id + '"><rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="6" fill="#fff" stroke="#111" stroke-width="4"/>' +
+        '<text x="' + (bx + 16) + '" y="' + (by + 30) + '" font-size="18" fill="#44526e">' + esc(f.t) + ' · OM-B ' + esc(f.sec) + ' · стр. ' + esc(f.ch) + '</text>';
+      var x0 = bx + 18;
+      cols.forEach(function (c, k) {
+        var yy = by + 64;
+        if (c.h) { g += '<text x="' + x0 + '" y="' + yy + '" font-size="26" font-weight="700" fill="' + MWHO[c.h] + '">' + c.h + '</text>'; yy += lh; }
+        c.items.forEach(function (x) { g += '<text x="' + x0 + '" y="' + yy + '" font-size="' + fs + '" fill="#c47a00">' + (c.h ? '' : '• ') + mtspans(x, '#c47a00') + '</text>'; yy += lh; });
+        if (k) g += '<line x1="' + (x0 - 12) + '" y1="' + (by + 40) + '" x2="' + (x0 - 12) + '" y2="' + (by + bh - 10) + '" stroke="#1d5fd6" stroke-width="3"/>';
+        x0 += cw[k];
+      });
+      o.push(g + '</g>');
+    }
+    if (f.box && !f.bx) { o.push('<g class="node" data-id="' + id + '"><circle cx="' + f.x + '" cy="' + f.y + '" r="11" fill="#0b1f3f"/>' + hlText(lx, ly, title, 24) + '</g>'); return; }
+    var lab = '<g class="node" data-id="' + id + '"><circle cx="' + f.x + '" cy="' + f.y + '" r="12" fill="#0b1f3f"/>' + hlText(lx, ly, title, 26);
+    if (f.cond) lab += '<text x="' + lx + '" y="' + (ly - 34) + '" font-size="20" font-style="italic" fill="#1d3f8f">' + esc(f.cond) + '</text>';
+    if (f.ck) lab += '<text x="' + (lx + 8) + '" y="' + (ly + 34) + '" font-size="22" font-weight="700" fill="#2e9e55">↳ checklist: ' + esc(f.ck) + '</text>';
+    o.push(lab + '</g>');
+  });
+  /* ---------- annotations (red), greedy anti-overlap ---------- */
+  var placed = [], fsA = 21, lhA = 26;
+  M.ann.slice().sort(function (a, b) { return a.y - b.y || a.x - b.x; }).forEach(function (p) {
+    var c = p.c ? mline(p.c, t) : null; if (p.c && c === null) return;
+    var lines = p.a.map(function (x) { return mline(x, t); }).filter(function (x) { return x !== null; }); if (!lines.length) return;
+    var all = (c ? [c] : []).concat(lines), w = Math.max.apply(null, all.map(function (x) { return mtw(x, fsA); })) + 10, h = all.length * lhA;
+    var L = p.L || 50, r = {};
+    if (p.s === 'l') r = { x: p.x - L - w, y: p.y - h / 2 };
+    if (p.s === 'r') r = { x: p.x + L, y: p.y - h / 2 };
+    if (p.s === 't') r = { x: p.x - w / 2, y: p.y - L - h };
+    if (p.s === 'b') r = { x: p.x - w / 2, y: p.y + L };
+    if (p.s === 'bR') r = { x: p.x - 12, y: p.y + L };
+    if (p.s === 'bL') r = { x: p.x - w + 12, y: p.y + L };
+    r.w = w; r.h = h;
+    for (var k = 0; k < 40; k++) {
+      var hit = placed.filter(function (q) { return r.x < q.x + q.w && q.x < r.x + r.w && r.y < q.y + q.h + 6 && q.y < r.y + r.h + 6; })[0];
+      if (!hit) break;
+      r.y = p.s === 't' ? hit.y - r.h - 8 : hit.y + hit.h + 8;
+    }
+    placed.push(r);
+    var bs = p.s === 'bR' || p.s === 'bL', an = p.s === 'l' ? 'end' : (p.s === 'r' || bs) ? 'start' : 'middle', tx = p.s === 'l' ? r.x + w - 4 : (p.s === 'r' || bs) ? r.x + 4 : r.x + w / 2;
+    var ex = p.s === 'l' ? r.x + w : p.s === 'r' ? r.x : bs ? p.x : r.x + w / 2, ey = p.s === 't' ? r.y + h + 2 : (p.s === 'b' || bs) ? r.y - 4 : Math.max(r.y + 8, Math.min(r.y + h - 8, p.y));
+    var s = '<g><title>OM-B стр. ' + esc(p.ch) + '</title><line x1="' + p.x + '" y1="' + p.y + '" x2="' + ex + '" y2="' + ey + '" stroke="#d62828" stroke-width="2.5"/><circle cx="' + p.x + '" cy="' + p.y + '" r="8" fill="#d62828"/>';
+    all.forEach(function (x, i) {
+      var isC = c && i === 0;
+      s += '<text x="' + tx + '" y="' + (r.y + 20 + i * lhA) + '" font-size="' + (isC ? 20 : fsA) + '" text-anchor="' + an + '"' + (isC ? ' font-weight="700" fill="#1d3f8f"' : ' fill="#d62828"') + '>' + (isC ? esc(x) : mtspans(x, '#d62828')) + '</text>';
+    });
+    o.push(s + '</g>');
   });
   return o.join('');
+}
+/* short "as on the map" card for a flight procedure */
+function mapCard(id, t) {
+  function li(x, col) { x = mline(x, t); if (x === null) return ''; return '<li>' + esc(x).replace(/\((PF|PM|C|FO|F\/O|B|C\/FO|C, FO)\)/g, function (m, w) { return '<b style="color:' + (MWHO[w] || col) + '">(' + w + ')</b>'; }) + '</li>'; }
+  var h = '';
+  M.flight.forEach(function (f) {
+    if ((f.sub || f.id) !== id || !f.bx) return;
+    h += '<div class="mc-box"><div class="mc-h">' + esc(f.t) + ' <small>OM-B ' + esc(f.sec) + ' · стр. ' + esc(f.ch) + (f.cond ? ' · ' + esc(f.cond) : '') + '</small>' + (f.ck ? ' <span class="mc-ck">→ checklist ' + esc(f.ck) + '</span>' : '') + '</div>';
+    if (f.cols) h += '<div class="mc-cols">' + f.cols.map(function (c) { return '<div><b style="color:' + MWHO[c.h] + '">' + c.h + '</b><ul>' + c.items.map(function (x) { return li(x, '#c47a00'); }).join('') + '</ul></div>'; }).join('') + '</div>';
+    else h += '<ul>' + f.items.map(function (x) { return li(x, '#c47a00'); }).join('') + '</ul>';
+    h += '</div>';
+  });
+  var an = M.ann.filter(function (p) { return p.p === id && (!p.c || mline(p.c, t) !== null); });
+  if (an.length) h += '<div class="mc-pts"><div class="mc-h">Точки на профиле</div>' + an.map(function (p) { return '<div class="mc-pt"><b>' + esc(p.c ? mline(p.c, t) : '↳') + '</b><ul>' + p.a.map(function (x) { return li(x, '#d62828'); }).join('') + '</ul><small>стр. ' + esc(p.ch) + '</small></div>'; }).join('') + '</div>';
+  return h ? '<div class="mapcard"><div class="mc-t">✋ Кратко — как на карте (' + (t === 'CL' ? 'Classic' : 'NG') + ')</div>' + h + '</div>' : '';
 }
 function LOC_READY(id) { var ph = phase(id); return ph && ph.rows.some(function (r) { return r.lines.some(function (l) { return l.loc; }); }); }
 
@@ -876,8 +968,8 @@ document.getElementById('zfit').onclick = fit;
 window.addEventListener('resize', fit);
 
 /* ---------- procedure viewer ---------- */
-var ORDER = M.ground.map(function (g) { return g.id; }).concat(M.flight.map(function (f) { return f.id; }));
-function META(id) { return M.ground.concat(M.flight).filter(function (g) { return g.id === id; })[0]; }
+var ORDER = M.ground.map(function (g) { return g.id; }).concat(M.flight.filter(function (f) { return !f.sub; }).map(function (f) { return f.id; }));
+function META(id) { return M.ground.concat(M.flight).filter(function (g) { return g.id === id && !g.sub; })[0]; }
 var cur = null;
 function openProc(id) {
   cur = id;
@@ -885,8 +977,9 @@ function openProc(id) {
   h += '<div class="pbar"><b>' + esc(meta.t) + ' · OM-B ' + esc(meta.sec) + ' · стр. ' + esc(meta.ch) + '</b>' +
        '<button data-a="prev"' + (k ? '' : ' disabled') + '>← Пред. процедура</button><button data-a="next"' + (k < ORDER.length - 1 ? '' : ' disabled') + '>След. процедура →</button>' +
        '<button data-a="mode" class="' + (SHORT ? 'on' : '') + '" title="Кратко: только действия руками и callouts. Полный: весь текст OM-B на слайдах">' + (SHORT ? '✋ Кратко · показать полный OM-B' : '📖 Полный OM-B · показать кратко') + '</button><button data-a="open">Развернуть всё</button><button data-a="close">Свернуть всё</button><button class="dark" data-a="x">✕ Карта</button></div>';
+  h += mapCard(id, type);
   if (!ph || !(LOC_READY(id) || isProfile(ph))) {
-    h += '<div class="txt" style="padding-top:20px"><div class="none">' + (ph ? 'Иллюстрации этой процедуры в новом стиле — на следующем этапе. Текст ниже.' : 'Процедура OM-B ' + esc(meta.sec) + ' будет заполнена на следующем этапе.') + '</div></div>';
+    h += '<div class="txt" style="padding-top:20px"><div class="none">' + (ph ? 'Иллюстрации этой процедуры в новом стиле — на следующем этапе. Текст ниже.' : 'Плашки с картинками панелей для OM-B ' + esc(meta.sec) + ' — на следующем этапе. Кратко — выше.') + '</div></div>';
     if (ph) h += '<div class="txt">' + textHTML(ph, type, false) + '</div>';
   } else {
     var S = procSlides(ph, type);
@@ -943,8 +1036,9 @@ if (Q.print) {
   if (Q.part === 'map') {
     document.body.innerHTML = '<svg viewBox="0 0 ' + M.W + ' ' + M.H + '" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:100%;height:auto;display:block">' + mapSVG(Q.print) + '</svg>';
   } else {
-    var ph = phase(Q.only || 'epu'), S = procSlides(ph, Q.print), el = document.getElementById('proc');
-    el.innerHTML = S.svgs.map(function (s) { return '<div class="slide">' + s + '</div>'; }).join('') + '<div class="txt">' + textHTML(ph, Q.print, true) + '</div>';
+    var ph = phase(Q.only || 'epu'), el = document.getElementById('proc'), mc = mapCard(Q.only || 'epu', Q.print), mt = META(Q.only || 'epu');
+    if (!ph) el.innerHTML = '<h2 style="margin:10px 20px">' + esc(mt.t) + ' · OM-B ' + esc(mt.sec) + ' · стр. ' + esc(mt.ch) + '</h2>' + mc;
+    else { var S = procSlides(ph, Q.print); el.innerHTML = mc + S.svgs.map(function (s) { return '<div class="slide">' + s + '</div>'; }).join('') + '<div class="txt">' + textHTML(ph, Q.print, true) + '</div>'; }
   }
   window.__ready = true;
   return;
