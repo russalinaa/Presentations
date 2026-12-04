@@ -18,8 +18,10 @@ imgs = {'clovh': raw(site / 'img/cl-ovh.jpg', 'image/jpeg'), 'clip': raw(site / 
         'claft': raw(site / 'img/cl-aft.jpg', 'image/jpeg'), 'ng': raw(site / 'img/ng-all.png', 'image/png')}
 sch = sorted((site / 'schemes').glob('s*.jpg'))
 js = 'window.SCHEMES = [' + ','.join('"' + raw(f, 'image/jpeg') + '"' for f in sch) + '];\n'
+mem = sorted((site / 'memory').glob('m-*.jpg'))
+js += 'window.MEMORY = [' + ','.join('"' + raw(f, 'image/jpeg') + '"' for f in mem) + '];\n'
 js += 'window.IMG = {' + ','.join(f'"{k}":"{v}"' for k, v in imgs.items()) + '};'
-data = (site / 'data.js').read_text() + '\n' + (site / 'map.js').read_text() + '\n' + js
+data = (site / 'data.js').read_text() + '\n' + (site / 'map.js').read_text() + '\n' + (site / 'limits.js').read_text() + '\n' + js
 html = (site / 'app.html').read_text().replace('<!--DATA-->', '<script>\n' + data.replace('</script', '<\\/script') + '\n</script>')
 assert 'src=' not in html.replace('href="\' + IMG', '').split('<!--')[0] or True
 (ROOT / 'index.html').write_text(html)

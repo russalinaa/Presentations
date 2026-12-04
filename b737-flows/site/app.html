@@ -104,12 +104,37 @@ figure.sch img{width:100%;display:block}figure.sch figcaption{font-size:14px;col
 .schbig img{max-width:100%;max-height:calc(100vh - 70px);background:#fff;border-radius:6px}.schbig div{color:#fff;margin-top:8px;font-size:15px}.schbig b{color:#ffe27a}
 #pAPP h2{font-size:20px;color:#0b1f3f;margin-top:18px}
 @media(max-width:600px){.schgrid{grid-template-columns:1fr}}
+.memgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:10px 0 24px}
+.limhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.limhead h1{margin:0}
+.limf{display:flex;gap:3px;background:#e3e8f2;padding:3px;border-radius:10px}.limf button{border:0;background:none;padding:6px 14px;border-radius:8px;font-weight:700;color:#44526e;cursor:pointer}.limf button.on{background:#0b1f3f;color:#fff}
+.lintro{font-size:14px;color:#44526e;max-width:1100px}.red{color:#c0262d}
+.lsec{font-size:21px;color:#0b1f3f;margin:22px 0 8px;border-bottom:3px solid #0b1f3f;padding-bottom:4px}
+.starbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px}
+.starbox div{background:#fff;border:2px solid #c0262d;border-radius:10px;padding:8px 10px;font-size:14px;color:#1b2a44;font-weight:600}
+.starbox span{display:block;font-size:20px;font-weight:900;color:#c0262d;margin-bottom:2px}.starbox i{font-style:normal;margin-right:5px}
+.lgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:14px;align-items:start}
+.xw{background:#fff;border:1px solid #c8d0de;border-radius:12px;padding:10px 12px}.xw h4{margin:0 0 6px;font-size:15px;color:#0b1f3f}
+.xw svg{width:100%;height:auto;display:block}
+.ltab{border-collapse:collapse;width:100%;background:#fff;font-size:14px}.ltab th{background:#0b1f3f;color:#fff;padding:5px 7px;font-size:13px}.ltab td{border-bottom:1px solid #e3e7ef;padding:4px 7px;text-align:center}
+.ltab td:first-child{text-align:left}.ltab .hl{color:#c0262d;font-weight:800}.ltab tr.c td:first-child{border-left:4px solid var(--cl)}.ltab tr.n td:first-child{border-left:4px solid var(--ng)}
+.ltab th.c{background:var(--cl)}.ltab th.n{background:var(--ng)}
+.rcam td{font-size:13px}.rcam .rc6 td,.rcam .rc5 td{background:#eaf6ee}.rcam .rc4 td,.rcam .rc3 td{background:#fdf7e3}.rcam .rc2 td{background:#fdeedd}.rcam .rc1 td{background:#fde3e3}.rcam .rc0 td{background:#3a0c0c;color:#fff}
+small.src{display:block;font-size:12px;color:#7a869e;margin-top:4px}.note{font-size:14px}.warnp{background:#fff4d6;border:1px solid #e9a23b;border-radius:8px;padding:8px 10px}
+.lcards{columns:2 520px;column-gap:14px}
+.lcard{break-inside:avoid;margin-bottom:14px;background:#fff;border:1px solid #c8d0de;border-radius:12px;padding:8px 12px}.lcard h3{margin:2px 0 6px;color:#0b1f3f;font-size:18px}.lcard h3 span{margin-right:6px}
+.lr{display:grid;grid-template-columns:150px 1fr;gap:10px;border-top:1px solid #e3e7ef;padding:6px 0}
+.lr .lv{font-size:17px;font-weight:900;color:#1b2a44;line-height:1.15}.lr.star .lv{color:#c0262d}.lr .lv i{font-style:normal;margin-right:3px}
+.lr.star{background:linear-gradient(90deg,#fff0f0,#fff 60%)}
+.lr .lt{font-size:14px}.lr .lt b{color:#0b1f3f}.lr q{display:block;font-style:italic;color:#22324f;border-left:3px solid #c8d0de;padding-left:7px;margin:3px 0;quotes:none}
+.lr small{color:#7a869e;font-size:12px}.lr em{display:block;font-style:normal;background:#fff4d6;border-radius:6px;padding:3px 6px;margin-top:3px;font-size:13px}
+@media(max-width:600px){.lcards{columns:1}.lgrid2,.memgrid{grid-template-columns:1fr}.lr{grid-template-columns:1fr}}
+@media print{.lcard,.xw,.starbox div,figure.mem,.ltab tr{break-inside:avoid}.lsec{break-after:avoid}.lsec~.lsec{break-before:page}}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="brand">B737 Normal Procedures<small>OM-B SCAT B737 CL-NG, Issue 06 Rev 01 · только по документу</small></div>
-  <div class="tabs" id="tabs"><button data-t="CL">Classic</button><button data-t="NG">NG</button><button data-t="DIFF">Отличия</button><button data-t="APP">Заходы</button></div>
+  <div class="tabs" id="tabs"><button data-t="CL">Classic</button><button data-t="NG">NG</button><button data-t="DIFF">Отличия</button><button data-t="APP">Заходы</button><button data-t="LIM">Лимиты</button><button data-t="MEM">Memory NG</button></div>
   <button class="qbtn" id="quiz" type="button">Проверь себя</button>
 </div>
 <div id="view">
@@ -119,6 +144,8 @@ figure.sch img{width:100%;display:block}figure.sch figcaption{font-size:14px;col
 </div>
 <div class="page" id="pDIFF"></div>
 <div class="page" id="pAPP"></div>
+<div class="page" id="pLIM"></div>
+<div class="page" id="pMEM"></div>
 <div id="proc"></div>
 <!--DATA-->
 <script>
@@ -1033,11 +1060,15 @@ function appHTML() {
     grp('Остальные схемы 3.8 (взлёт, крейсер, снижение)', [1, 2, 3, 4, 5, 6, 7, 22]) +
     '<h2>Тексты процедур захода (OM-B 2.2.41–2.2.47)</h2><div class="cards">' + M.approaches.map(function (a) { return '<div><b>' + esc(a.t) + '</b><br><small>OM-B ' + a.sec + ' · стр. ' + a.ch + ' (PDF ' + pdf(a.ch) + ')</small></div>'; }).join('') + '</div>';
 }
-document.getElementById('pAPP').addEventListener('click', function (e) {
+function bigFig(e) {
   var f = e.target.closest ? e.target.closest('figure.sch') : null; if (!f) return;
   var o = document.createElement('div'); o.className = 'schbig'; o.innerHTML = '<img src="' + f.querySelector('img').src + '"><div>' + f.querySelector('figcaption').innerHTML + ' · нажмите, чтобы закрыть</div>';
   o.onclick = function () { o.remove(); }; document.body.appendChild(o);
-});
+}
+document.getElementById('pAPP').addEventListener('click', bigFig);
+document.getElementById('pMEM').addEventListener('click', bigFig);
+var limPart = 'ALL';
+document.getElementById('pLIM').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('#limf button') : null; if (b) { limPart = b.getAttribute('data-p'); this.innerHTML = limHTML(limPart); } });
 function setTab(t) {
   [].forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.getAttribute('data-t') === t); });
   [].forEach.call(document.querySelectorAll('.page'), function (p) { p.classList.toggle('on', p.id === 'p' + t); });
@@ -1047,13 +1078,16 @@ function setTab(t) {
   else document.getElementById('proc').classList.remove('open');
   if (t === 'DIFF') document.getElementById('pDIFF').innerHTML = diffHTML();
   if (t === 'APP') document.getElementById('pAPP').innerHTML = appHTML();
+  if (t === 'LIM') document.getElementById('pLIM').innerHTML = limHTML(limPart);
+  if (t === 'MEM') document.getElementById('pMEM').innerHTML = memHTML();
 }
 document.getElementById('tabs').addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button') : null; if (b) setTab(b.getAttribute('data-t')); });
 
 /* ---------- print entry ---------- */
 if (Q.print) {
   document.body.classList.add('print');
-  if (Q.part === 'map') {
+  if (Q.part === 'lim') { document.body.innerHTML = '<div class="page on" style="display:block;position:static;padding:6px">' + limHTML(Q.print) + '</div>'; }
+  else if (Q.part === 'map') {
     document.body.innerHTML = '<svg viewBox="0 0 ' + M.W + ' ' + M.H + '" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="width:100%;height:auto;display:block">' + mapSVG(Q.print) + '</svg>';
   } else {
     var ph = phase(Q.only || 'epu'), el = document.getElementById('proc'), mc = mapCard(Q.only || 'epu', Q.print), mt = META(Q.only || 'epu');
@@ -1065,7 +1099,7 @@ if (Q.print) {
 }
 window.B737 = { procSlides: procSlides, phase: phase, buildPlates: buildPlates, runsOf: runsOf };
 var hs = location.hash.slice(1).split('/');
-setTab(['CL', 'NG', 'DIFF', 'APP'].indexOf(hs[0]) >= 0 ? hs[0] : type);
+setTab(['CL', 'NG', 'DIFF', 'APP', 'LIM', 'MEM'].indexOf(hs[0]) >= 0 ? hs[0] : type);
 if (hs[1] && META(hs[1])) openProc(hs[1]);
 window.__ready = true;
 })();
