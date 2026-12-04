@@ -1,7 +1,7 @@
 # Шпаргалка одногруппника: сверка с OM-B
 
 Проверено против OM-B SCAT B737 CL-NG, Issue 06 Rev 01, раздел 2.2. Номера страниц — страницы главы 2 (страница PDF = стр. + 68).
-Проверены процедуры от Electrical Power Up до Takeoff. Остальные (Climb/Cruise, Descent, Approach, Landing, After Landing, Parking, Shutdown, Secure) проверю, когда буду собирать эти фазы на сайте.
+Проверены процедуры от Electrical Power Up до Approach. Остальные (Landing, After Landing, Parking, Shutdown, Secure) проверю, когда буду собирать эти фазы на сайте.
 
 Обозначения: ❌ ошибка, ➕ в OM-B есть, в шпаргалке пропущено, ❓ в этой процедуре OM-B такого нет (значение могло прийти из другого документа, по OM-B 2.2 не подтверждается).
 
@@ -66,3 +66,18 @@
 - ❌ «Lights / Taxi light — ON / OFF». TAXI light OFF только на **CL**.
 - ➕ Пропущено: на NG на **50 ft RA** проверить, что включился LNAV, если был взведён. Ограничение крена: **15°** до V2+15, **30°** после.
 - ❌ After Takeoff «Landing GEAR — OFF, Auto Brake — OFF, VHF NAV — AUTO». В AFTER TAKEOFF checklist (App.1/App.3): **APU AS REQUIRED, ENGINE BLEEDS ON, PACKS AUTO, LANDING GEAR UP & OFF, FLAPS UP NO LIGHTS**, затем **ALTIMETERS STD, X-CHECKED**.
+
+## Climb and Cruise (2.2.32, стр. 88–92)
+- ❓ «FL 200/300: Pressure check <7.45 – FL280 – >7.8». Таких цифр в OM-B нет. В OM-B: при прохождении FL100, FL200, FL300 PM проверяет Cabin Altitude и Differential Pressure и говорит: **“Passing FL __, pressurization, altimeters check, climb FL __”**.
+- ❓ «10 000 ft: Pressure, CDU, MCP — Check (2000) 4-6». В OM-B на 10 000 ft PM: **Set the FIXED, TURNOFF, LOGO light switches to OFF**, **CHIME ONLY или FASTEN SEAT BELT off → on**, **Set TERR display as needed**, **Check VHF 2 is set to 121,5 Mhz**, **Switch ON flight deck entry video display**.
+- ❌ Cruise «Passenger signs — OFF». В OM-B: **FASTEN BELT sign …… AUTO or as required** (это решает командир).
+- ✔ «Transponder — BELOW» верно (Set Above/Normal/Below switch to Below). «IN» в OM-B нет.
+- ✔ «FL260: altimeter check ±200 ft» верно. Плюс callouts: PM **“ALTIMETERS CHECK, FLIGHT LEVEL 260 PASSING NOW”**, PF **“PLUS/MINUS ___ FEET / ZERO”**, Captain **“RVSM APPROVED”**.
+
+## Descent (2.2.38) и Approach (2.2.39)
+- ❌ «Transition Altitude — Altimeter reset Set QNH» в Descent. По OM-B QNH ставится на **transition level** в Approach Procedure: PM **“TRANSITION LEVEL”**, PF **“ALTIMETERS RESET QNH (QFE)___”**, оба **“QNH (QFE) SET”**.
+- ❌ «CDU, SPD bugs — Vref+5 or more». В OM-B: Verify or set **VREF** on the Approach Reference Page; (CL) bugs at **VREF, VREF+15** и flaps up maneuvering speed.
+- ✔ 10 nm до TOD: FASTEN BELTS **ON**, TCAS **BELOW**, RECALL — совпадает с OM-B (Prior to TOD / Descent checklist).
+- ❌ «10 000 ft: Lights RW — ON». В OM-B: **INBOARD/FIXED LANDING ON**, TURNOFF **as required**, LOGO **ON (at night)**, Weather radar **TERR**.
+- ❌ «HDG select ±30° до RW», «Speed 180», «Speed 150», «Flaps 1, 5 / 15 / 30» как фиксированные значения. В OM-B: закрылки по Flap Extension Schedule (CL — скорости по весу a/b/c, NG — по дисплею), **“GEAR DOWN, FLAPS 15” не позже 5 nm**, на 8 nm / RA 2500 ft.
+- ✔ «VHF NAV — MANUAL set», «VOR/LOC — PUSH» верно (CMAPS: M — VHF NAV MANUAL, A — APP или VOR/LOC).
