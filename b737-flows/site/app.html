@@ -162,14 +162,15 @@ function phase(id) { for (var i = 0; i < D.phases.length; i++) if (D.phases[i].i
 var SHORT = true;
 try { SHORT = localStorage.getItem('b737full') !== '1'; } catch (e) {}
 if (Q.full) SHORT = false;
-var SK_ACT = /^(\(NG\) |\(CL\) )?(If |When |At |After |Above 400|Set |Advance|Promptly advance|Push |Start |Select|Release|Move |Position|Engage|Remove hands|Reset|At VR, rotate|Repeat|Hand over|PF takes|Align|Reconfigure|Switch on|Adjust|Establish|Obtain|Call ground|Notify|Do |Check each trim|Check TR-1|Check GEN-1|Check the centre tank|Check VNAV|Check all altimeters|Captain or F\/O makes|Ask flight|Smoothly press|Hold the nose|Captain presses|The F\/O switches|Update the runway|Push the N1|Maintain light|Call: |Verify acceleration, proper|Verify T\/O configuration|Receive all clear|Advise Ground|and hold the TEST|Blank|\(NG\) Blank|Transponder Test|Airspeed Reference Bugs|Weather Radar Test|Ground Proximity)/;
+var SK_ACT = /^(\(NG\) |\(CL\) )?(If |When |At |After |Above 400|Set |Advance|Promptly advance|Push |Start |Select|Release|Move |Position|Engage|Remove hands|Reset|At VR, rotate|Repeat|Hand over|PF takes|Align|Reconfigure|Switch on|Adjust|Establish|Obtain|Call ground|Notify|Do |Check each trim|Check TR-1|Check GEN-1|Check the centre tank|Check VNAV|Check all altimeters|Captain or F\/O makes|Ask flight|Smoothly press|Hold the nose|Captain presses|The F\/O switches|Update the runway|Push the N1|Maintain light|Call: |Verify acceleration, proper|Verify T\/O configuration|Receive all clear|Advise Ground|and hold the TEST|Blank|\(NG\) Blank|Transponder Test|Airspeed Reference Bugs|CHIME ONLY|Check VHF 2|Switch ON|LOGO light|Weather radar|Start APU|Reset altimeter|C – |M – |A – |P – |S – |Write down|Inform the cabin|Check landing performance|Review the system|Recall and review|Verify or set VREF|Modify CDU|Obtain destination|Complete FMS|Check course and frequency|Check that landing GROSS|\*\(CL\) Set bugs|At or above 10,000|Select “|Weather Radar Test|Ground Proximity)/;
 var SK_DROP = /^(Do the remaining actions|Leave the system|Do the Initial Data|When make OPT|Call out any abnormal|At thrust reduction height, call|At acceleration height, call|When TE Flaps|When conditions permit|After flap retraction is complete:|After flaps and slats retraction is complete check|At height 400|At speed V2|If the test fails|If an immediate turn|When gear lever is UP|At height 50 feet|When approaching a turn|At complex|At the beginning of taxiing|After F\/O Call|Allow )/;
 function shortKeep(l) {
+  if (l.k === 'A' && /^Verify/i.test(l.val) && /light|indicat/i.test(l.item)) return false;
   if (l.k === 'A' || l.k === 'K' || l.k === 'C' || l.k === 'W') return true;
   if (l.k !== 'X') return false;
   var t = l.text.trim();
   if (SK_DROP.test(t)) return false;
-  if (/^(If |When |At |After )/.test(t) && !/:$/.test(t) && !/^(At VR, rotate|At transition altitude, set|When entering the runway, set|When cleared for takeoff, set|When cleared to line up|At airports|If needed ENGINE|If during taxing|After engine is stable|After liftoff)/.test(t)) return false;
+  if (/^(If |When |At |After )/.test(t) && !/:$/.test(t) && !/^(At or above 10,000|At VR, rotate|At transition altitude, set|When entering the runway, set|When cleared for takeoff, set|When cleared to line up|At airports|If needed ENGINE|If during taxing|After engine is stable|After liftoff)/.test(t)) return false;
   return SK_ACT.test(t) || /^After liftoff|^Establish a positive/.test(t);
 }
 function rowsFor(ph, t, full) {
@@ -205,7 +206,7 @@ function buildPlates(ph, t) {
     r.lines.forEach(function (l) {
       if (l.k === 'A') {
         k++;
-        cur = { num: nA > 1 ? r.n + '.' + k : String(r.n), who: r.who, item: l.item, val: l.val, tag: l.tag || r.tag, pre: pre, post: [], page: r.page, panel: r.panel,
+        cur = { row: r.n, nA: nA, num: nA > 1 ? r.n + '.' + k : String(r.n), who: r.who, item: l.item, val: l.val, tag: l.tag || r.tag, pre: pre, post: [], page: r.page, panel: r.panel,
                 loc: l.loc ? l.loc[t] : null };
         pre = []; plates.push(cur);
         if (cur.loc && cur.loc.check) qs.push({ num: cur.num, text: cur.loc.check });
@@ -216,21 +217,52 @@ function buildPlates(ph, t) {
       else cur.post.push(l);
     });
   });
+  if (SHORT) plates = mergePlates(plates);
   return { rows: rows, plates: plates, notes: notes, checks: qs };
 }
+/* short mode: actions of one step on the same small panel area become ONE plate (one number, one marker) */
+function mergePlates(plates) {
+  var out = [];
+  plates.forEach(function (p) {
+    var q = out[out.length - 1];
+    var near = q && q.row === p.row && !q.textOnly && !p.textOnly && q.who === p.who &&
+      ((!q.loc && !p.loc) || (q.loc && p.loc && q.loc.img === p.loc.img && Math.hypot(q.loc.x - p.loc.x, q.loc.y - p.loc.y) <= 170));
+    if (near) {
+      if (!q.subs) q.subs = [{ item: q.item, val: q.val, tag: q.tag, pre: q.pre, post: q.post }], q.nums = [q.num], q.post = [], q.pre = [];
+      q.subs.push({ item: p.item, val: p.val, tag: p.tag, pre: p.pre, post: p.post }); q.nums.push(p.num);
+    } else out.push(p);
+  });
+  out.forEach(function (p) {
+    if (!p.subs) return;
+    var tags = p.subs.map(function (x) { return x.tag || ''; });
+    p.tag = tags.every(function (x) { return x === tags[0]; }) ? tags[0] : '';
+    p.num = p.nums.length === p.nA ? String(p.row) : p.nums[0] + '–' + p.nums[p.nums.length - 1].split('.')[1];
+  });
+  return out;
+}
 function runsOf(B) {
-  var runs = [];
+  var runs = [], wait = [], MAXP = 8;
   B.plates.forEach(function (p) {
-    var z = p.loc ? p.loc.img : 'none', last = runs[runs.length - 1];
-    if (!last || last.zone !== z) runs.push(last = { zone: z, plates: [] });
+    var last = runs[runs.length - 1];
+    if (!p.loc) { if (last) last.plates.push(p); else wait.push(p); return; } // steps without a mockup ride along with the neighbouring slide
+    if (!last || last.zone !== p.loc.img) runs.push(last = { zone: p.loc.img, plates: wait.splice(0) });
     last.plates.push(p);
   });
+  if (!runs.length && wait.length) runs.push({ zone: 'none', plates: wait });
   var out = [];
   runs.forEach(function (r) {
-    var h = 0, part = { zone: r.zone, plates: [], notes: [] };
-    r.plates.forEach(function (p) { var ph = plateH(p); if (part.plates.length && h + ph > 1550) { out.push(part); part = { zone: r.zone, plates: [], notes: [] }; h = 0; } part.plates.push(p); h += ph + 12; });
+    var n = Math.ceil(r.plates.length / MAXP), per = Math.ceil(r.plates.length / n), h = 0, part = { zone: r.zone, plates: [], notes: [] };
+    r.plates.forEach(function (p) { var ph = plateH(p); if (part.plates.length && (h + ph > 1500 || part.plates.length >= per)) { out.push(part); part = { zone: r.zone, plates: [], notes: [] }; h = 0; } part.plates.push(p); h += ph + 12; });
     out.push(part);
   });
+  function zonesOf(r) { var z = []; r.plates.forEach(function (p) { if (p.loc && z.indexOf(p.loc.img) < 0) z.push(p.loc.img); }); return z; }
+  function hOf(r) { return r.plates.reduce(function (a, p) { return a + plateH(p) + 12; }, 0); }
+  for (var i = 0; i + 1 < out.length; ) { // small neighbouring stops share one slide (two mockup crops stacked)
+    var a = out[i], b = out[i + 1], zu = zonesOf(a).concat(zonesOf(b).filter(function (z) { return zonesOf(a).indexOf(z) < 0; }));
+    if ((a.plates.length <= 3 || b.plates.length <= 3) && a.plates.length + b.plates.length <= MAXP && zu.length <= 2 && hOf(a) + hOf(b) < 1500) { a.plates = a.plates.concat(b.plates); out.splice(i + 1, 1); }
+    else i++;
+  }
+  out.forEach(function (r) { r.zones = zonesOf(r); if (r.zones.length) r.zone = r.zones[0]; });
   B.notes.forEach(function (n) {
     var tgt = out.filter(function (r) { return r.plates.some(function (p) { return p.num === n.after || p.num.split('.')[0] === n.after; }); })[0] || out[out.length - 1];
     tgt.notes.push(n);
@@ -268,16 +300,28 @@ var PW = 378, FS = 15, CH = 46;
 function plateLines(p) {
   var L = [];
   p.pre.forEach(function (l) { wrap(l.text, 42).forEach(function (s) { L.push({ c: 'pre', s: s }); }); });
-  var head = wrap(p.textOnly ? p.item : p.item + ' …… ' + p.val, 34), after = false;
-  head.forEach(function (s) {
-    var i = s.indexOf('……');
-    if (i >= 0) { L.push({ c: 'head', a: s.slice(0, i + 2), v: s.slice(i + 2).trim() }); after = true; }
-    else L.push({ c: 'head', a: after ? '' : s, v: after ? s : '' });
-  });
+  function headOf(txt) {
+    var after = false;
+    wrap(txt, 34).forEach(function (s) {
+      var i = s.indexOf('……');
+      if (i >= 0) { L.push({ c: 'head', a: s.slice(0, i + 2), v: s.slice(i + 2).trim() }); after = true; }
+      else L.push({ c: 'head', a: after ? '' : s, v: after ? s : '' });
+    });
+  }
+  function postOf(arr) { arr.forEach(function (l) { wrap((l.k === 'V' ? '✓ ' : '') + l.text, CH).forEach(function (s, i) { L.push({ c: l.k === 'V' ? 'ver' : 'x', s: s, cont: i > 0 }); }); }); }
+  if (p.subs) {
+    p.subs.forEach(function (x) {
+      x.pre.forEach(function (l) { wrap(l.text, 42).forEach(function (s) { L.push({ c: 'pre', s: s }); }); });
+      headOf(((x.tag && x.tag !== p.tag) ? '[' + shortTag(x.tag) + '] ' : '') + x.item + ' …… ' + x.val);
+      postOf(x.post);
+    });
+    return L;
+  }
+  headOf(p.textOnly ? p.item : p.item + ' …… ' + p.val);
   p.post.forEach(function (l) { wrap((l.k === 'V' ? '✓ ' : '') + l.text, CH).forEach(function (s, i) { L.push({ c: l.k === 'V' ? 'ver' : 'x', s: s, cont: i > 0 }); }); });
   return L;
 }
-function plateH(p) { var L = plateLines(p); return 22 + L.length * 19 + (p.tag ? 14 : 0) + 18 + (p.loc && p.loc.check ? 18 : 0); }
+function plateH(p) { var L = plateLines(p); return 22 + (p.num.length > 3 ? 14 : 0) + L.length * 19 + (p.tag ? 14 : 0) + 18 + (p.loc && p.loc.check ? 18 : 0); }
 
 function slideFrame(title, zoneTitle, role, navItems, curNav, inner, t) {
   var r = ROLE[role] || ROLE['-'];
@@ -320,38 +364,44 @@ function zoneSlide(ph, t, run, ri, nav, navIndex) {
     inner += '<rect x="' + IMGX + '" y="' + TOP + '" width="' + IMGW + '" height="' + imgH + '" rx="10" fill="#f6f8fc" stroke="#c8d0de" stroke-dasharray="8 6"/><text x="' + (IMGX + IMGW / 2) + '" y="' + (TOP + imgH / 2) + '" text-anchor="middle" font-size="20" fill="#7a869e">макет отсутствует</text>';
   }
   var pts = run.plates.filter(function (p) { return p.loc; });
-  var map = null;
-  if (pts.length) {
-    var Z = ZONE[run.zone], W = SIZE[run.zone][0], H = SIZE[run.zone][1];
-    var xs = pts.map(function (p) { return p.loc.x; }), ys = pts.map(function (p) { return p.loc.y; });
+  var maps = {}, zl = run.zones && run.zones.length ? run.zones : (pts.length ? [pts[0].loc.img] : []);
+  var segY = TOP, gap = 14, availH = imgH, cntAll = pts.length;
+  zl.forEach(function (zn, zi) {
+    var zp = pts.filter(function (p) { return p.loc.img === zn; });
+    var segH = zl.length === 1 ? availH : Math.max(220, (availH - gap) * (zi === 0 ? Math.max(.35, Math.min(.65, zp.length / cntAll)) : 1) );
+    if (zi === 1) segH = TOP + availH - segY;
+    var Z = ZONE[zn], W = SIZE[zn][0], H = SIZE[zn][1];
+    var xs = zp.map(function (p) { return p.loc.x; }), ys = zp.map(function (p) { return p.loc.y; });
     var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
     var pad = Math.max(120, (x1 - x0) * .15, (y1 - y0) * .15);
     x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
-    var MW = ZONE[run.zone] && run.zone.indexOf('ng') === 0 ? 420 : 640; // never zoom in past the mockup's real detail
+    var MW = zn.indexOf('ng') === 0 ? 420 : 640; // never zoom in past the mockup's real detail
+    if (zl.length > 1) MW *= .8;
     if (x1 - x0 < MW) { var mx = (x0 + x1) / 2; x0 = mx - MW / 2; x1 = mx + MW / 2; }
-    if (y1 - y0 < MW * .8) { var my = (y0 + y1) / 2; y0 = my - MW * .4; y1 = my + MW * .4; }
-    // match box aspect
-    var asp = IMGW / imgH, cw = x1 - x0, chh = y1 - y0;
+    if (y1 - y0 < MW * .5) { var my = (y0 + y1) / 2; y0 = my - MW * .25; y1 = my + MW * .25; }
+    var asp = IMGW / segH, cw = x1 - x0, chh = y1 - y0;
     if (cw / chh < asp) { var nw = chh * asp; x0 -= (nw - cw) / 2; x1 = x0 + nw; } else { var nh = cw / asp; y0 -= (nh - chh) / 2; y1 = y0 + nh; }
     cw = x1 - x0; chh = y1 - y0;
-    // never shrink below the points' own extent: cut the padding only (letterbox instead)
     var needW = Math.max.apply(null, xs) - Math.min.apply(null, xs) + 160, needH = Math.max.apply(null, ys) - Math.min.apply(null, ys) + 160;
     if (cw > Z[2] - Z[0]) cw = Math.max(Z[2] - Z[0], Math.min(cw, needW));
     if (chh > Z[3] - Z[1]) chh = Math.max(Z[3] - Z[1], Math.min(chh, needH));
-    cw = Math.min(cw, Z[2] - Z[0] + 0); chh = Math.min(chh, Z[3] - Z[1]);
+    cw = Math.min(cw, Z[2] - Z[0]); chh = Math.min(chh, Z[3] - Z[1]);
     cw = Math.max(cw, Math.min(needW, Z[2] - Z[0])); chh = Math.max(chh, Math.min(needH, Z[3] - Z[1]));
     var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     x0 = Math.max(Z[0], Math.min(Z[2] - cw, cx - cw / 2)); y0 = Math.max(Z[1], Math.min(Z[3] - chh, cy - chh / 2));
-    var sc = Math.min(IMGW / cw, imgH / chh);
-    var dw = cw * sc, dh = chh * sc, ox = IMGX + (IMGW - dw) / 2, oy = TOP;
-    map = function (x, y) { return [ox + (x - x0) * sc, oy + (y - y0) * sc]; };
-    inner += '<svg x="' + ox + '" y="' + oy + '" width="' + dw + '" height="' + dh + '" viewBox="' + x0 + ' ' + y0 + ' ' + cw + ' ' + chh + '" preserveAspectRatio="xMidYMid slice"><image href="' + IMG[SRC[run.zone]] + '" xlink:href="' + IMG[SRC[run.zone]] + '" width="' + W + '" height="' + H + '"/></svg>';
+    var sc = Math.min(IMGW / cw, segH / chh);
+    var dw = cw * sc, dh = chh * sc, ox = IMGX + (IMGW - dw) / 2, oy = segY;
+    maps[zn] = (function (ox, oy, x0, y0, sc) { return function (x, y) { return [ox + (x - x0) * sc, oy + (y - y0) * sc]; }; })(ox, oy, x0, y0, sc);
+    inner += '<svg x="' + ox + '" y="' + oy + '" width="' + dw + '" height="' + dh + '" viewBox="' + x0 + ' ' + y0 + ' ' + cw + ' ' + chh + '" preserveAspectRatio="xMidYMid slice"><image href="' + IMG[SRC[zn]] + '" xlink:href="' + IMG[SRC[zn]] + '" width="' + W + '" height="' + H + '"/></svg>';
     inner += '<rect x="' + ox + '" y="' + oy + '" width="' + dw + '" height="' + dh + '" fill="none" stroke="#0b1f3f" stroke-width="2" rx="4"/>';
-    imgH = dh;
-  }
+    if (zl.length > 1) inner += '<rect x="' + (ox + 6) + '" y="' + (oy + 6) + '" width="' + (ZNAME[zn].length * 7.2 + 16) + '" height="22" rx="5" fill="#0b1f3f" fill-opacity=".85"/><text x="' + (ox + 14) + '" y="' + (oy + 22) + '" font-size="13" font-weight="700" fill="#ffe27a">' + esc(ZNAME[zn]) + '</text>';
+    segY = oy + dh + gap;
+  });
+  if (zl.length) imgH = segY - gap - TOP;
+  var map = function (x, y, zn) { return maps[zn](x, y); };
   // scan route: thick translucent arrows through targets in order
   var tg = [];
-  pts.forEach(function (p) { var q = map(p.loc.x, p.loc.y); var g = tg.filter(function (o) { return Math.hypot(o.x - q[0], o.y - q[1]) < 8; })[0]; if (!g) tg.push(g = { x: q[0], y: q[1], nums: [], who: p.who }); g.nums.push(p.num); p._t = g; });
+  pts.forEach(function (p) { var q = map(p.loc.x, p.loc.y, p.loc.img); var g = tg.filter(function (o) { return Math.hypot(o.x - q[0], o.y - q[1]) < 8; })[0]; if (!g) tg.push(g = { x: q[0], y: q[1], nums: [], who: p.who }); g.nums.push(p.num); p._t = g; });
   var route = [];
   pts.forEach(function (p) { if (!route.length || route[route.length - 1] !== p._t) route.push(p._t); });
   for (var i = 1; i < route.length; i++) {
@@ -362,8 +412,9 @@ function zoneSlide(ph, t, run, ri, nav, navIndex) {
   var midX = IMGX + IMGW / 2, left = [], right = [];
   run.plates.forEach(function (p) {
     p._h = plateH(p);
-    p._ty = p._t ? p._t.y : TOP + 40; p._ord = run.plates.indexOf(p);
-    (p._t && p._t.x > midX ? right : left).push(p);
+    p._ord = run.plates.indexOf(p); var pv = run.plates.slice(0, p._ord).reverse().filter(function (o) { return o._t; })[0];
+    p._ty = p._t ? p._t.y : (pv ? pv._t.y + 1 : TOP + 40);
+    ((p._t ? p._t.x : (pv ? pv._t.x : 0)) > midX ? right : left).push(p);
   });
   // balance gutters if one is overloaded
   function sumH(a) { return a.reduce(function (s, p) { return s + p._h + 10; }, 0); }
@@ -382,11 +433,12 @@ function zoneSlide(ph, t, run, ri, nav, navIndex) {
     var x = side === 'L' ? 246 : 1212, sc = p._sc || 1, w = PW, h = p._h;
     var L = plateLines(p), s = '<g class="plate" data-num="' + esc(p.num) + '" transform="translate(' + x + ' ' + p._y + ') scale(' + sc + ')">';
     s += '<rect width="' + w + '" height="' + h + '" rx="8" fill="#fff" stroke="' + pc(p) + '" stroke-width="2"/><rect width="8" height="' + h + '" rx="3" fill="' + pc(p) + '"/>';
-    s += '<circle cx="26" cy="22" r="15" fill="' + pc(p) + '"/><text x="26" y="27" font-size="' + (p.num.length > 3 ? 11 : 14) + '" font-weight="800" fill="#fff" text-anchor="middle">' + esc(p.num) + '</text>';
+    var pw = Math.max(30, p.num.length * 8.5 + 12);
+    s += '<rect x="11" y="7" width="' + pw + '" height="30" rx="15" fill="' + pc(p) + '"/><text x="' + (11 + pw / 2) + '" y="27" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">' + esc(p.num) + '</text>';
     s += '<text x="' + (w - 8) + '" y="15" font-size="11" fill="#7a869e" text-anchor="end">стр. ' + esc(p.page.ch) + '</text>';
     if (p.loc && p.loc.check) s += '<rect x="48" y="' + (h - 24) + '" width="150" height="18" rx="4" fill="#b83280"/><text x="123" y="' + (h - 11) + '" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">⚠ проверить место метки</text>';
-    var y = 22;
-    if (p.tag) { s += '<text x="48" y="' + (y - 6) + '" font-size="12" font-weight="700" fill="' + (p.tag === 'NG' ? '#0f7b8a' : p.tag === 'CL' ? '#6b3fd1' : '#5b6b88') + '">' + esc(shortTag(p.tag)) + '</text>'; y += 14; }
+    var y = 22 + (p.num.length > 3 ? 14 : 0);
+    if (p.tag) { s += '<text x="' + (p.num.length > 3 ? 20 + pw : 48) + '" y="' + (y - 6) + '" font-size="12" font-weight="700" fill="' + (p.tag === 'NG' ? '#0f7b8a' : p.tag === 'CL' ? '#6b3fd1' : '#5b6b88') + '">' + esc(shortTag(p.tag)) + '</text>'; y += 14; }
     L.forEach(function (l) {
       y += 19;
       if (l.c === 'head') {
@@ -422,7 +474,7 @@ function zoneSlide(ph, t, run, ri, nav, navIndex) {
   });
   inner += '</g>';
   var nums = run.plates.map(function (p) { return p.num; });
-  return slideFrame(ph.title, ZNAME[run.zone] || 'Без макета', role, nav, navIndex, inner, t);
+  return slideFrame(ph.title, zl.length ? zl.map(function (z) { return ZNAME[z]; }).join(' + ') : 'Без макета', role, nav, navIndex, inner, t);
 }
 
 function overviewSlide(ph, t, runs, nav) {
@@ -439,7 +491,7 @@ function overviewSlide(ph, t, runs, nav) {
     ['ngovh', 'ngip', 'ngped'].forEach(function (k) { var a = ZONE[k]; zones[k] = { x: ox + a[0] * s, y: 80 + a[1] * s, w: (a[2] - a[0]) * s, h: (a[3] - a[1]) * s }; });
     P = function (zone, x, y) { return [ox + x * s, 80 + y * s]; };
   }
-  var used = {}; runs.forEach(function (r) { used[r.zone] = 1; });
+  var used = {}; runs.forEach(function (r) { (r.zones || [r.zone]).forEach(function (z) { used[z] = 1; }); });
   Object.keys(zones).forEach(function (k) { var z = zones[k]; inner += '<rect x="' + z.x + '" y="' + z.y + '" width="' + z.w + '" height="' + z.h + '" fill="none" stroke="' + (used[k] ? '#0b1f3f' : '#c8d0de') + '" stroke-width="2" stroke-dasharray="' + (used[k] ? '0' : '6 6') + '" rx="6"/>'; });
   // one point per visit = centroid of that visit's controls (exact sub-panel)
   var pts = [], none = [];
@@ -447,7 +499,7 @@ function overviewSlide(ph, t, runs, nav) {
     if (r.zone === 'notes') return;
     var ps = r.plates.filter(function (p) { return p.loc; });
     if (!ps.length) { none.push({ i: i, r: r }); return; }
-    var cx = 0, cy = 0; ps.forEach(function (p) { var q = P(r.zone, p.loc.x, p.loc.y); cx += q[0]; cy += q[1]; });
+    var cx = 0, cy = 0; ps.forEach(function (p) { var q = P(p.loc.img, p.loc.x, p.loc.y); cx += q[0]; cy += q[1]; });
     var pt = { x: cx / ps.length, y: cy / ps.length, i: i, r: r };
     pts.forEach(function (o) { if (Math.hypot(o.x - pt.x, o.y - pt.y) < 46) pt.y += 46; });
     pts.push(pt);
@@ -523,16 +575,33 @@ function stagesOf(ph, t) {
   st.forEach(function (g, i) { g.n = i + 1; });
   return st;
 }
+var PSHAPE = 'to';
+var SHAPES = { cc: [[0, 0], [.5, 1], [1, 1]], desc: [[0, 1], [.5, 1], [1, .3]], app: [[0, 1], [.32, .55], [.46, .55], [.92, 0], [1, 0]] };
+var ANCHORS = { cc: { 'Approaching FMC cruise altitude / TOC': .5 }, desc: {}, app: {} };
+function autoPos(ph, st) { // points spread evenly in document order between anchors
+  var pts = st.filter(function (g) { return g.v === 'PF/PM'; }), A = ANCHORS[ph.id] || {}, idx = [], val = [];
+  pts.forEach(function (g, i) { if (A[g.name] !== undefined) { idx.push(i); val.push(A[g.name]); } });
+  if (idx[0] !== 0) { idx.unshift(0); val.unshift(.04); }
+  if (idx[idx.length - 1] !== pts.length - 1) { idx.push(pts.length - 1); val.push(.96); }
+  for (var k = 0; k + 1 < idx.length; k++) for (var i = idx[k]; i <= idx[k + 1]; i++) pts[i].pos = val[k] + (val[k + 1] - val[k]) * (idx[k + 1] === idx[k] ? 0 : (i - idx[k]) / (idx[k + 1] - idx[k]));
+  if (pts.length === 1) pts[0].pos = .5;
+}
+function shapeY(f) { var S = SHAPES[PSHAPE]; for (var i = 1; i < S.length; i++) if (f <= S[i][0]) { var a = S[i - 1], b = S[i]; return a[1] + (b[1] - a[1]) * (f - a[0]) / ((b[0] - a[0]) || 1); } return S[S.length - 1][1]; }
 function profPt(f, box) { // box: [x0, yGround, x1, yTop]
+  if (PSHAPE !== 'to') return [box[0] + f * (box[2] - box[0]), box[1] - shapeY(f) * (box[1] - box[3])];
   var x0 = box[0], yg = box[1], x1 = box[2], yt = box[3], xm = x0 + (x1 - x0) * .42;
   if (f <= .4) return [x0 + f / .4 * (xm - x0), yg];
   return [xm + (f - .4) / .6 * (x1 - xm), yg - (f - .4) / .6 * (yg - yt)];
 }
 function profileDraw(stages, box, cur, big) {
   var o = '', x0 = box[0], yg = box[1], x1 = box[2], yt = box[3], xm = x0 + (x1 - x0) * .42;
-  o += '<rect x="' + (x0 - 20) + '" y="' + (yg + 4) + '" width="' + (xm - x0 + 60) + '" height="' + (big ? 26 : 14) + '" fill="#5b5b5b"/>';
-  o += '<line x1="' + x0 + '" y1="' + (yg + (big ? 17 : 11)) + '" x2="' + (xm + 30) + '" y2="' + (yg + (big ? 17 : 11)) + '" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/>';
-  o += '<path d="M' + x0 + ' ' + yg + ' L' + xm + ' ' + yg + ' L' + x1 + ' ' + yt + '" fill="none" stroke="#1d3f8f" stroke-width="' + (big ? 6 : 4) + '"/>';
+  if (PSHAPE === 'to' || PSHAPE === 'app') {
+    var r0 = PSHAPE === 'to' ? x0 - 20 : x0 + (x1 - x0) * .9, r1 = PSHAPE === 'to' ? xm + 40 : x1 + 30;
+    o += '<rect x="' + r0 + '" y="' + (yg + 4) + '" width="' + (r1 - r0) + '" height="' + (big ? 26 : 14) + '" fill="#5b5b5b"/>';
+    o += '<line x1="' + (r0 + 20) + '" y1="' + (yg + (big ? 17 : 11)) + '" x2="' + (r1 - 10) + '" y2="' + (yg + (big ? 17 : 11)) + '" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/>';
+  }
+  if (PSHAPE === 'to') o += '<path d="M' + x0 + ' ' + yg + ' L' + xm + ' ' + yg + ' L' + x1 + ' ' + yt + '" fill="none" stroke="#1d3f8f" stroke-width="' + (big ? 6 : 4) + '"/>';
+  else o += '<path d="' + SHAPES[PSHAPE].map(function (v, i) { return (i ? 'L' : 'M') + (x0 + v[0] * (x1 - x0)) + ' ' + (yg - v[1] * (yg - yt)); }).join(' ') + '" fill="none" stroke="#1d3f8f" stroke-width="' + (big ? 6 : 4) + '"/>';
   var pts = stages.filter(function (g) { return g.pos !== undefined && (g.v === 'PF/PM' || (cur && cur.indexOf(g) >= 0)); });
   var labs = [], lastClimbY = 1e9, rwK = 0, l2first = 0;
   pts.forEach(function (g) {
@@ -542,6 +611,27 @@ function profileDraw(stages, box, cur, big) {
     o += '</g>';
     if (big || on) labs.push({ g: g, p: p });
   });
+  if (PSHAPE !== 'to') { genLabels(); return o; }
+  function genLabels() {
+    var lastUp = 1e9, lastDn = -1e9, hk = 0;
+    labs.forEach(function (l) {
+      var p = l.p, f = l.g.pos, nm = l.g.name.length > 44 ? l.g.name.slice(0, 43) + '…' : l.g.name, fs = big ? 15 : 13;
+      var sl = shapeY(Math.min(1, f + .01)) - shapeY(Math.max(0, f - .01));
+      if (Math.abs(sl) < .002) { // level segment: alternate above / below
+        var k = hk++, ly = k % 2 ? p[1] + (big ? 38 : 30) + (k % 4 === 3 ? 18 : 0) : p[1] - (big ? 24 : 18) - (k % 4 === 2 ? 18 : 0);
+        var hw = nm.length * fs * .29, lxc = Math.max(255 + hw, Math.min(1588 - hw, p[0]));
+        o += '<text x="' + lxc + '" y="' + ly + '" font-size="' + fs + '" font-weight="600" fill="#d62828" text-anchor="middle">' + esc(nm) + '</text>';
+      } else if (sl > 0) { // climbing: label left, pushed upward
+        var y1 = Math.min(p[1] + 5, lastUp - (fs + 5)); lastUp = y1;
+        o += '<line x1="' + (p[0] - 21) + '" y1="' + (y1 - 5) + '" x2="' + (p[0] - 12) + '" y2="' + p[1] + '" stroke="#d62828" stroke-width="1" opacity=".6"/><text x="' + (p[0] - 24) + '" y="' + y1 + '" font-size="' + fs + '" font-weight="600" fill="#d62828" text-anchor="end">' + esc(nm) + '</text>';
+      } else { // descending: label right, pushed downward
+        var y2 = Math.max(p[1] + 5, lastDn + fs + 5); lastDn = y2;
+        var tw = nm.length * fs * .56;
+        if (p[0] + 24 + tw > 1590) o += '<text x="' + (p[0] - 20) + '" y="' + (p[1] - 10) + '" font-size="' + fs + '" font-weight="600" fill="#d62828" text-anchor="end">' + esc(nm) + '</text>';
+        else o += '<line x1="' + (p[0] + 21) + '" y1="' + (y2 - 5) + '" x2="' + (p[0] + 12) + '" y2="' + p[1] + '" stroke="#d62828" stroke-width="1" opacity=".6"/><text x="' + (p[0] + 24) + '" y="' + y2 + '" font-size="' + fs + '" font-weight="600" fill="#d62828">' + esc(nm) + '</text>';
+      }
+    });
+  }
   labs.forEach(function (l) {
     var p = l.p, nm = l.g.name.length > 40 ? l.g.name.slice(0, 39) + '…' : l.g.name, fs = big ? 15 : 13;
     if (p[1] >= yg - 2) { // runway: alternate above / below, staggered
@@ -549,6 +639,10 @@ function profileDraw(stages, box, cur, big) {
       o += '<text x="' + p[0] + '" y="' + ly + '" font-size="' + fs + '" font-weight="600" fill="#d62828" text-anchor="middle">' + esc(nm) + '</text>';
     } else if (!l2first++) { // first climb point: label right-below, clear of the runway labels
       o += '<text x="' + (p[0] + 18) + '" y="' + (p[1] + 22) + '" font-size="' + fs + '" font-weight="600" fill="#d62828">' + esc(nm) + '</text>';
+    } else if (!big) { // mini profile: alternate below-right / above-left so close points never collide
+      var mk = l2first++ % 2;
+      o += mk ? '<text x="' + (p[0] + 14) + '" y="' + (p[1] + 26) + '" font-size="' + fs + '" font-weight="600" fill="#d62828">' + esc(nm) + '</text>'
+              : '<text x="' + (p[0] - 14) + '" y="' + (lastClimbY = Math.min(p[1] - 14, lastClimbY - fs - 5)) + '" font-size="' + fs + '" font-weight="600" fill="#d62828" text-anchor="end">' + esc(nm) + '</text>';
     } else { // climb: labels to the left, pushed apart vertically, leader line to the point
       var ly2 = Math.min(p[1] + 5, lastClimbY - (fs + 5)); lastClimbY = ly2;
       var lx = p[0] - 24;
@@ -615,29 +709,36 @@ function stageBlock(g, y, scale) {
   return { svg: o, h: h };
 }
 function profileSlides(ph, t) {
-  var st = stagesOf(ph, t), groups = [], cur = [], hh = 0, AV = 600;
+  PSHAPE = SHAPES[ph.id] ? ph.id : 'to';
+  var st = stagesOf(ph, t);
+  if (PSHAPE !== 'to') autoPos(ph, st);
+  var groups = [], cur = [], hh = 0, AV = 680;
   st.forEach(function (g) {
     var h = stageBlock(g, 0).h;
-    if (cur.length && (hh + h > AV || cur[0].v !== g.v)) { groups.push(cur); cur = []; hh = 0; }
+    if (cur.length && (hh + h > AV || (PSHAPE === 'to' && cur[0].v !== g.v))) { groups.push(cur); cur = []; hh = 0; }
     cur.push(g); hh += h + 12;
   });
   if (cur.length) groups.push(cur);
   var nav = [['Профиль фазы', 'все точки']].concat(groups.map(function (gr, i) {
-    return [(i + 1) + '. ' + (gr[0].v === 'PF/PM' ? gr.map(function (g) { return g.name; }).join(', ') : (gr[0].v || 'Общее') + ': ' + gr.map(function (g) { return g.name; }).join(', ')).slice(0, 26), 'точки ' + gr[0].n + (gr.length > 1 ? '–' + gr[gr.length - 1].n : '')];
+    return [(i + 1) + '. ' + ((gr[0].v === 'PF/PM' || PSHAPE !== 'to') ? gr.map(function (g) { return g.name; }).join(', ') : (gr[0].v || 'Общее') + ': ' + gr.map(function (g) { return g.name; }).join(', ')).slice(0, 26), 'точки ' + gr[0].n + (gr.length > 1 ? '–' + gr[gr.length - 1].n : '')];
   }));
   var role = 'PF/PM';
   ROLE['PFPM'] = ['PF / PM', '#0b1f3f'];
   // overview
   var ov = profileDraw(st, [300, 860, 1520, 150], null, true);
   var pre = st.filter(function (g) { return g.v !== 'PF/PM'; });
-  ov += '<rect x="260" y="80" width="520" height="' + (40 + pre.length * 22) + '" rx="10" fill="#fff8e6" stroke="#b7791f"/><text x="276" y="106" font-size="15" font-weight="800" fill="#8a5a00">До разбега (колонки CAPT / FO):</text>';
-  pre.forEach(function (g, i) { ov += '<text x="276" y="' + (130 + i * 22) + '" font-size="14" fill="#0b1630">' + g.n + ' · ' + esc((g.v ? g.v + ' — ' : '') + g.name) + '</text>'; });
+  var bh = 40 + pre.length * 22, by = PSHAPE === 'to' || PSHAPE === 'cc' ? 80 : 960 - bh, bx = PSHAPE === 'cc' ? 1040 : 260;
+  if (PSHAPE === 'cc') by = 600 - bh;
+  if (pre.length) {
+    ov += '<rect x="' + bx + '" y="' + by + '" width="520" height="' + bh + '" rx="10" fill="#fff8e6" stroke="#b7791f"/><text x="' + (bx + 16) + '" y="' + (by + 26) + '" font-size="15" font-weight="800" fill="#8a5a00">' + (PSHAPE === 'to' ? 'До разбега (колонки CAPT / FO):' : 'Общие положения (без точки на профиле):') + '</text>';
+    pre.forEach(function (g, i) { ov += '<text x="' + (bx + 16) + '" y="' + (by + 50 + i * 22) + '" font-size="14" fill="#0b1630">' + g.n + ' · ' + esc((g.v && g.v !== 'General' ? g.v + ' — ' : '') + g.name) + '</text>'; });
+  }
   var svgs = [slideFrame(ph.title, 'Профиль: точки по OM-B ' + ph.section, 'PFPM', nav, 0, ov, t)];
   groups.forEach(function (gr, i) {
-    var inner = profileDraw(st, [300, 330, 1520, 96], gr, false), y = 372;
+    var inner = profileDraw(st, [300, 252, 1520, 92], gr, false), y = 296;
     gr.forEach(function (g) { var b = stageBlock(g, y); inner += b.svg; y += b.h + 12; });
     if (y > 990) inner = inner.replace(/(<g class="plate")/, '$1') ; // content is pre-split by height
-    svgs.push(slideFrame(ph.title, gr[0].v === 'PF/PM' ? 'PF | PM' : gr[0].v === 'General' ? 'Общие положения' : 'Вариант: ' + gr[0].v, gr[0].v === 'PF/PM' ? 'PFPM' : 'B', nav, i + 1, inner, t));
+    svgs.push(slideFrame(ph.title, (gr[0].v === 'PF/PM' || PSHAPE !== 'to') ? 'PF | PM' : gr[0].v === 'General' ? 'Общие положения' : 'Вариант: ' + gr[0].v, (gr[0].v === 'PF/PM' || PSHAPE !== 'to') ? 'PFPM' : 'B', nav, i + 1, inner, t));
   });
   return { svgs: svgs };
 }
@@ -648,7 +749,7 @@ function procSlides(ph, t) {
   var nav = [['Обзор кабины', 'порядок зон']].concat(runs.map(function (r, i) {
     if (r.zone === 'notes') return [(i + 1) + '. NOTE / WARNING', 'к шагам ' + r.plates[0].num.split('.')[0] + '–' + r.plates[r.plates.length - 1].num.split('.')[0]];
     var a = r.plates[0].num, b = r.plates[r.plates.length - 1].num;
-    return [(i + 1) + '. ' + (ZNAME[r.zone] || 'Без макета').split(' (')[0].replace(' + glareshield', ' + glare.').replace('Control stand + pedestal', 'Pedestal').replace('Main panel + glare.', 'Main panel').replace('Без макета', 'Без макета'), 'шаги ' + a + (a !== b ? '–' + b : '')];
+    return [(i + 1) + '. ' + (r.zones && r.zones.length > 1 ? r.zones.map(function (z) { return ZNAME[z].split(' ')[0]; }).join(' + ') : (ZNAME[r.zone] || 'Без макета')).split(' (')[0].replace(' + glareshield', ' + glare.').replace('Control stand + pedestal', 'Pedestal').replace('Main panel + glare.', 'Main panel').replace('Без макета', 'Без макета'), 'шаги ' + a + (a !== b ? '–' + b : '')];
   }));
   var svgs = [overviewSlide(ph, t, runs, nav)].concat(runs.map(function (r, i) { return r.zone === 'notes' ? notesSlide(ph, t, r, nav, i + 1) : zoneSlide(ph, t, r, i, nav, i + 1); }));
   return { svgs: svgs, B: B, runs: runs };
@@ -719,7 +820,7 @@ function mapSVG(t) {
       var B = buildPlates(ph, t), runs = runsOf(B), z = runs.filter(function (r) { return r.zone !== 'none' && r.zone !== 'notes'; })[0];
       if (z && LOC_READY(g.id)) {
         var Z = ZONE[z.zone], W = SIZE[z.zone][0], H = SIZE[z.zone][1];
-        var pts = z.plates.filter(function (p) { return p.loc; });
+        var pts = z.plates.filter(function (p) { return p.loc && p.loc.img === z.zone; });
         var xs = pts.map(function (p) { return p.loc.x; }), ys = pts.map(function (p) { return p.loc.y; });
         var x0 = Math.max(Z[0], Math.min.apply(null, xs) - 150), y0 = Math.max(Z[1], Math.min.apply(null, ys) - 150), x1 = Math.min(Z[2], Math.max.apply(null, xs) + 150), y1 = Math.min(Z[3], Math.max.apply(null, ys) + 150);
         var dots = pts.map(function (p) { return '<circle cx="' + p.loc.x + '" cy="' + p.loc.y + '" r="' + ((x1 - x0) * .035) + '" fill="#1d5fd6" stroke="#fff" stroke-width="' + ((x1 - x0) * .008) + '"/>'; }).join('');

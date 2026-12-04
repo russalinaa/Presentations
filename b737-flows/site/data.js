@@ -15710,6 +15710,2115 @@ window.OMB = {
      ]
     }
    ]
+  },
+  {
+   "id": "cc",
+   "title": "Climb and Cruise Procedure",
+   "section": "2.2.32",
+   "pages": {
+    "ch": "88–92",
+    "pdf": "156–160"
+   },
+   "trigger": [
+    "Complete the After Takeoff Checklist before starting the Climb and Cruise Procedure."
+   ],
+   "intro": [],
+   "who": "PF / PM",
+   "callouts": [],
+   "rows": [
+    {
+     "who": "-",
+     "panel": "[General] Climb",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "88",
+      "pdf": "156"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "N",
+       "tag": "",
+       "text": "The normal Climb speed below FL 100 is 250 Kts."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "PF shall guard the controls (flight controls and thrust levers) after passing 400 feet RA till FL100 while the aircraft is operating with the autopilot engaged. Guarding the controls is defined as: having immediate access to the control wheel, feet positioned on the rudder pedals, and one hand on the thrust levers unless performing necessary flight deck tasks (e.g., MCP selections, selecting landing lights)."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "ATC requests to maintain speed higher that 250 Kts below FL100 can be accepted, but not lower that transition altitude or 5000 ft whichever is higher."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "While 1000 feet below/above selected ALT/FL vertical speed must be not more than 1000 ft/min. Recommended: while 2000 feet below/above selected ALT/FL vertical speed should not be more than 2000 ft/min."
+      },
+      {
+       "k": "W",
+       "tag": "",
+       "text": "Any Fuel System Panel or Rudder Trim operation require attention and awareness of both pilots."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "All route and performance modifications will be accomplished by the PM and verified by the PF on the EHSI prior to execution."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "During autoflight the PF, and during manual flight the PM, should keep the heading marker on the current aircraft heading"
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "While the cruise portion of any flight usually presents the lowest crew workload, it is emphasized that good cockpit discipline must be maintained at all times to ensure safe and efficient operations."
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] 1000 feet to level off",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "88",
+      "pdf": "156"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "PM should announce (approx. 1500’ to FL cleared by ATC)."
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "ONE THOUSAND TO LEVEL OFF"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] During climb and cruise",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "88",
+      "pdf": "156"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "During climb and cruise, verify the RNP as needed."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Passing through 10,000 feet or FL 100",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "88",
+      "pdf": "156"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Сall"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "TEN THOUSAND FEET PROCEDURE"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "FL100 PROCEDURE"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Verify acceleration"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Passing through 10,000 feet or FL 100",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "88–89",
+      "pdf": "156–157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Verify acceleration and call"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "CHECKED"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Do TEN THOUSAND FEET PROCEDURE/FL100 PROCEDURE"
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify pressurization is normal"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Set the FIXED, TURNOFF, LOGO light switches to OFF."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "CHIME ONLY (use as essential), or FASTEN SEAT BELT sign turn off, then on and leave in ON position."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Set TERR display as needed"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check VHF 2 is set to 121,5 Mhz"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Switch ON flight deck entry video display."
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "[PF/PM] Passing through 10,000 feet or FL 100",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89",
+      "pdf": "157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "The shoulder harness may be unfastened."
+      },
+      {
+       "k": "C",
+       "tag": "",
+       "text": "Do not allow the shoulder harness straps to retract quickly. Buckles can pull or damage circuit breakers."
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Passing FL100, FL200, FL300",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89",
+      "pdf": "157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "When passing FL100, FL200, FL300 check Cabin Altitude and Differential Pressure, and announce:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "Passing FL __, pressurization, altimeters check, climb FL __"
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "[PF/PM] Transition altitude",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89",
+      "pdf": "157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "At transition altitude, set and crosscheck the altimeters to standard (if not yet complete)."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "Before accepting an altitude above optimum, determine that it is, and will continue to be, acceptable as the flight progress under projected conditions of temperature and turbulence."
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Fuel low pressure",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89",
+      "pdf": "157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "The fuel pumps must be selected OFF at the first indication of fuel low pressure."
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[PF/PM] FL260 (before entering RVSM airspace)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89",
+      "pdf": "157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Before entering RVSM airspace, crosscheck should be made of the Captain and FO’s altimeters. The CPT’s and FO’s indications should agree to within 200 ft of each other. FL260 crosscheck altimeters altitude, or any other available level before entering RVSM space."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] FL260 (before entering RVSM airspace)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89",
+      "pdf": "157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call altitude difference from FL260 on captain’s (first officer’s) altimeter"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "PLUS____FEET"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "MINUS___FEET"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "ZERO"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] FL260 (before entering RVSM airspace)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89",
+      "pdf": "157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "ALTIMETERS CHECK, FLIGHT LEVEL 260 PASSING NOW"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Write down readings of the captain’s, first officer’s and standby altimeters in OFP"
+      }
+     ]
+    },
+    {
+     "who": "C",
+     "panel": "[PF/PM] FL260 (before entering RVSM airspace)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89",
+      "pdf": "157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If altitude difference less than maximum allowable difference, Captain call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "RVSM APPROVED"
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Cleared to final cruise level",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89",
+      "pdf": "157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "When cleared to final cruise level, confirm Pressurization altitude, MCP and FMC FL LEVEL selection are in agreement ( check three times) and call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "FL ___ SET"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Cleared to final cruise level",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89",
+      "pdf": "157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "CHECKED"
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Approaching FMC cruise altitude / TOC",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89",
+      "pdf": "157"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Approaching FMC cruise altitude, verify level off and proper mode/N1 limit annunciation."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Observe that the ECON Cruise Mode is Active at the planned cruise altitude (\"ACT ECON CRZ\" displayed on CDU cruise page, and Thrust Mode Display."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If a Climb Page was previously displayed prior to reaching Cruise Altitude, the Cruise Page automatically appears at top-of-climb, (normally \"ACT ECON CRZ\" Page)."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "CRUISE PROCEDURE"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Approaching FMC cruise altitude / TOC",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "89–90",
+      "pdf": "157–158"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Approaching FMC cruise altitude, verify level off and proper mode/N1 limit annunciation."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "At TOC:"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Monitoring FMC performance at all times, but especially during the time after takeoff and during approach, is of great importance."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check the TOC time, altimeter’s setting 1013,25 (29,92in) (NG) STD, altitude difference and compliance with RVSM requirements,"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If the difference between Captain’s and Co-Pilot’s altimeter is observed–use FCOM Supplementary Procedures Section10,"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Fuel panel and fuel remaining, update cruise winds on CDU LEG PAGE, check pressurization."
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "FASTEN BELT sign",
+       "val": "AUTO or as required. (Commander responsibility)."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Do CRUISE PROCEDURE."
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[General] Notes to climb",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "90",
+      "pdf": "158"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "N",
+       "tag": "",
+       "text": "1: Repositioning FASTEN BELT sign during all phases of flight except “TEN THOUSAND FEET PROCEDURE” or “FL100 PROCEDURE” is Commander responsibility. If Commander have a plan to go away from the cockpit (to visit water closed, etc.), he delegate repositioning of FASTEN BELT sign (in case of turbulence, etc.)."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "2: To avoid overshooting the assigned altitude/FL during climb, and to minimize spurious TCAS warnings vertical speed should be reduced to 2000 fpm or less when passing 2000 ft below the assigned altitude/FL; should be reduced to 1000 fpm or less when passing 1000 ft below the assigned altitude/FL. This may require engaging V/S mode if flying in LVL CHG or VNAV."
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[PF/PM] After reaching cruise FL",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "90",
+      "pdf": "158"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify proper flight mode and N1 Limit annunciation."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Check captain’s, first officer’s and standby altimeters’ readings. If there is a noticeable difference between the altimeters follow SP.10 Flight Instruments, Displays/Altimeter Difference."
+      }
+     ]
+    },
+    {
+     "who": "C",
+     "panel": "[PF/PM] After reaching cruise FL",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "90",
+      "pdf": "158"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "At Captain’s discretion:"
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "FASTEN BELTS selector",
+       "val": "As needed (Captain responsibility)."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] After reaching cruise FL",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "90",
+      "pdf": "158"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Select “VNAV” pitch mode. Observe that the ECON Cruise Mode is active at the planned cruise altitude (“ACT ECON CRZ” displayed on CDU cruise page, and Thrust Mode Display shows “CRZ”)."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Evaluate the computed and displayed Engine Out capability on the ENG OUT CRZ” page. Check one engine inoperative maximum altitude and engine out speed periodically, but not less than 1 time per 1 hour."
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] After reaching cruise FL",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "90",
+      "pdf": "158"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Set Above/Normal/Below switch (as installed) on Transponder Panel to Below."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "Paperwork such as completion of OFP, Journey Log, ATLB etc., should be done only during periods of low workload. Crew shall remain vigilant of the environment affecting the flight especially in congested areas and/or in adverse weather."
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[PF/PM] Cruise procedure",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "90",
+      "pdf": "158"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "V",
+       "tag": "",
+       "text": "After level-off, PM shall check and record the engine out/drift down figures and inform PF."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "On flights over 1 hour, after TOC, the altimeter readings will be checked and noted on the OFP at one hour intervals for RVSM and fuel checks will be accomplished at 30 min. intervals or over FIR crossing points."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "During short flight (less than 1 hour) filling of required data (e.g. Fuel, Time, Flight Level, Engine Out Cruise, RVSM check) should be done at top of climb and top of descent)."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "For operations near MAX ALT fly at least 10 knots above lower amber band and use bank angle of 10° or less to prevent from exceeding the current available thrust limit which could result in loss of altitude and/or airspeed. For more detailed information, refer to FCTM Cruise, Maximum Altitude."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Cruise procedure",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "90",
+      "pdf": "158"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check the computed optimum altitude for the displayed cruise mode."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Clearance to change Flight Level should be requested when indicated as optimum in FMC."
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "[PF/PM] Cruise procedure",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "90",
+      "pdf": "158"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Ensure accurate navigation by regular position checks to ensure aircraft is within RNP limits."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Cruise briefing",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "V",
+       "tag": "",
+       "text": "After level off and when time permit PF shall start CRUISE BRIEFING."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "The essential part of CRUISE BRIEFING: - Actions in case of engine failure; - Emergency descent actions; - Escape maneuver in case of emergency descent (use OM-C chapter 13 if applicable for current route); - Area along the route, where Grid MORA is more than 10000 feet; - Enroute alternate aerodromes weather according to ETP; - Specific procedures and requirements along the route (entry clearance, communication with Transit, etc.)."
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[PF/PM] MORA/Grid MORA 10000 feet or more",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Before entrance to area with MORA/Grid MORA 10000 feet or more:"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] MORA/Grid MORA 10000 feet or more",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "K",
+       "tag": "",
+       "text": "Between enroute points **** and **** MORA/Grid MORA is ___ feet"
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] MORA/Grid MORA 10000 feet or more",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "K",
+       "tag": "",
+       "text": "In case of emergency descent initially descent to FL ___"
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[PF/PM] Cleared of area with MORA/Grid MORA 10000 feet or more",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "When cleared of area with MORA/Grid MORA 10000 feet or more:"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Cleared of area with MORA/Grid MORA 10000 feet or more",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "K",
+       "tag": "",
+       "text": "After passing enroute point **** MORA/Grid MORA is ___ feet"
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Cleared of area with MORA/Grid MORA 10000 feet or more",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "K",
+       "tag": "",
+       "text": "In case of emergency descent initially descent to FL ___"
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[General] Cruise",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Headsets may be taken off (Adjust volume of overhead speaker). Speaker volume should be kept at the minimum usable level adequate to avoid interference with normal crew flight deck conversation, but still ensure reception of relevant communications."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Captain will write cruise engine parameters to the ATLB only once per duty period. During this reading, A/T must be OFF for at least 1 minute in smooth conditions. It should be done at least in 60 minutes after TOC."
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "[PF/PM] Enroute alternate airport",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check ETP. Prepare cockpit for current enroute alternate airport."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "Cockpit preparation for enroute alternate airport includes at least: Active runway COURSE preselecting; DA/MDA preselecting; If RTE 2 is available, change destination for selected enroute airport and create route to Initial Approach Fix (IAF) for destination enroute airport; QNH preselecting for enroute airport; ILS/VOR frequency preselection on NAV panel for enroute airport; Vref preselect; Setting of autobrakes"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Enroute alternate airport",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Confirm with cabin crew that cabin temperature is comfortable."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Monitor LEGS page."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "During flight PM should monitor actual weather for enroute alternate airports."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Enroute alternate airport",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Monitor CRZ and/or PROGRESS page, as needed."
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "[PF/PM] Enroute alternate airport",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "91",
+      "pdf": "159"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Ensure accurate navigation by regular position checks to ensure aircraft is within RNP limits."
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[General] Communications and leaving the cockpit",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "92",
+      "pdf": "160"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "V",
+       "tag": "",
+       "text": "All NON-ATC related communications i.e. messages to “Transit”, WX requests, etc., will normally be carried out by PM. This will ensure PF is alert for any immediate ATC instructions. PM will advice PF before ceasing any ATC communication watches as well as when returning to ATC frequency."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "In order to ensure that one pilot is in command of the controls at all times, a high level of workload management and discipline is vital. Distractions such as paperwork, P/A’s, reading or eating without handing over controls shall be avoided. Therefore, the other pilot is to be kept in the loop by making use of the two-way-communication rule. However, a pilot on controls (even in manual flight for short intervals), easily may handle RT as this relates directly to his tasks. For that reason, a non-ATC call (e.g. interphone) should be answered by PM."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Maintain situational awareness of your position and flight plan progress."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "When ATC assigns you a long-range “direct” clearance, create abeam fix waypoints: - approximately every 150-200 nm, OR - approximately every 30 minutes of flight, OR - to mark FIR boundary (for Air-Ground communication awareness)."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "As a general rule, you should always be able to provide a position report from a nearby fix."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "After one hour or more flight time, Commander will write cruise engine parameters to the ATLB only once per duty period. During this reading, A/T must be OFF for at least 1 minute in smooth conditions."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "If one of the pilot has to leave the cockpit during the flight; the FMA, ENG status, ATC frequencies, TIME must be announced, as well as on pilot return, with any other changes, if they were during pilot leave period."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Certain precautionary must be conducted to reduce any security risk. Cabin attendant should be called in to the cockpit. The cockpit door shall be closed and locked. When one cabin crew will be in the cockpit, remaining pilot shall wear his headset, increase speaker volume level and fasten his/her shoulder harness."
+      },
+      {
+       "k": "C",
+       "tag": "",
+       "text": "The pilot in the cockpit will recycle the Fasten Belts sign on and off repeatedly if the other pilot is required in the cockpit immediately."
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[PF/PM] Cockpit Scan (TOC, every 30 minutes, before TOD)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "92",
+      "pdf": "160"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Cockpit Scan should be accomplished at TOC and thereafter once every 30 minutes approximately and before TOD:"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check fuel temperature"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check electrical system for normal operation of generators and TRUs."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check pressurization for correct cabin altitude and normal operation."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check air conditioning system for correct cabin temperature."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check all other systems/engine indications for normal operation."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check flight instruments and indicators"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check CDU for optimum cruise altitude and CRZ CG"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "desc",
+   "title": "Descent Procedure",
+   "section": "2.2.38",
+   "pages": {
+    "ch": "102–103",
+    "pdf": "170–171"
+   },
+   "trigger": [
+    "Start the Descent Procedure before the airplane descends below the cruise altitude for arrival at destination."
+   ],
+   "intro": [
+    "The Descent preparation should typically start at approximately 60NM before the T/D point and should be completed before the airplane descends below the cruise altitude for the arrival.",
+    "Complete the Descent Procedure by 10,000 feet MSL."
+   ],
+   "who": "PF / PM",
+   "callouts": [],
+   "rows": [
+    {
+     "who": "-",
+     "panel": "[General] Descent",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "102",
+      "pdf": "170"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "N",
+       "tag": "",
+       "text": "The normal Descent speed below FL 100 is 250 Kts."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "ATC requests to maintain speed higher that 250 Kts below FL100 can be accepted, but not lower that transition level or 5000 ft whichever is higher."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "While 1000 feet below/above selected ALT/FL vertical speed must be not more than 1000 ft/min. Recommended: While 2000 feet below/above selected ALT/FL vertical speed must be not more than 2000 ft/min."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "PM should announce “ONE THOUSAND TO LEVEL OFF” (approx. 1500’ to FL cleared by ATC)."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Descent preparation (approx. 60 NM before T/D)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "102",
+      "pdf": "170"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "To initiate Descent Procedure call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "SET CDU, TUNE RADIO FOR ILS (RNAV, VOR/DME etc.) APPROACH RW XX and DESTINATION NAME"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Following the received setup information from PM, transfer control of the A/C to PM and complete Approach and Landing Briefing, and call"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "YOU HAVE CONTROL AND COMMUNICATION. I’LL BRIEF YOU"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "During the brief:"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Use INIT/REF CDU page to check landing ILS FREQ and RW course with appropriate chart FDP X"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Verify of completion all mean of setup for landing done by PM using EFB applications FDP X, and OPT Landing on Route."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Set approach altimeters bugs minima and speed bugs for APP."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Verify or set VREF* on the Approach Reference Page."
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Descent preparation (approx. 60 NM before T/D)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "102",
+      "pdf": "170"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Do the DESCENT procedure:"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Obtain destination and alternate WX and pass it to PF."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Modify CDU Pages: For type of approach (STAR, TRANSITION and APPROACH), Check Landing Weight and Distance set VREF SPEED*, altimeters bugs minima, for approach as directed by PF."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Set and verify the navigation radios and course for the approach."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Complete FMS Descent Forecast Page."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Set Autobrake position, as required."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify that pressurization is set to landing altitude at destination."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "After procedure is complete call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "CDU SET, RADIO TUNE FOR ILS (RNAV, VOR/DME etc.) APPROACH RW XX"
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "[PF/PM] Landing weight and performance",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "102",
+      "pdf": "170"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check that landing GROSS WT is less than MAX LANDING WT"
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "Within 200 nm from destination, actual airplane gross weight (GROSS WT) should be used for Vref selection."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "BoeingOPT Landing Enroute and QRH Performance Inflight Advisory Information Normal Configuration landing distances already include 15% Stopping Margin."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check landing performance."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Perform calculation of landing distance using Boeing OPT Landing Enroute based on actual autobrake setting and runway condition."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "(CL) set STBY altimeter to destination QNH, (NG) preselect destination QNH is Captain responsibility."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Landing weight and performance",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "103",
+      "pdf": "171"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "CL",
+       "text": "*(CL) Set bugs at VREF, VREF+15 and flaps up maneuvering speed."
+      },
+      {
+       "k": "X",
+       "tag": "CL",
+       "text": "(CL) Set the DH REF/radio altimeter minimums as needed for the approach."
+      },
+      {
+       "k": "X",
+       "tag": "NG",
+       "text": "(NG) Set the RADIO/BARO minimums as needed for the approach."
+      },
+      {
+       "k": "Q",
+       "tag": "",
+       "text": "Строки «(CL) Set bugs …», «Set the DH REF …», «Set the RADIO/BARO minimums …» стоят под таблицей с левого края, без колонки; отнесены к PF по положению в колонке Pilot Flying."
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Prior to TOD",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "103",
+      "pdf": "171"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Inform the cabin crew about arrival time and weather at destination prior to TOD."
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "[PF/PM] Prior to TOD",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "103",
+      "pdf": "171"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Both pilots will wear shoulder harness and headset prior to starting descent."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Before the commencement of descent both pilots shall check that jumpseat occupant use seatbelts and take away all personal belongings."
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Prior to TOD",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "103",
+      "pdf": "171"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "FASTEN BELTS SIGN",
+       "val": "ON (Captain responsibility)"
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "TCAS Above / Below switch (If installed)",
+       "val": "BELOW"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Set ANTI-ICE as required."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Cabin/Cockpit Temperature Control: as you start descent it will be necessary to select a slightly lower Cabin and Cockpit temperature for optimum passenger comfort."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Descent checklist",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "103",
+      "pdf": "171"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Review the system annunciator lights."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check landing performance"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "DESCENT CHECKLIST"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Descent checklist",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "103",
+      "pdf": "171"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Recall and review the system annunciator lights"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "(YR321) Verify that the autoland advisory messages are not shown"
+      },
+      {
+       "k": "Q",
+       "tag": "",
+       "text": "«(YR321)» — обозначение борта в документе; к какому из бортов UP-B… относится, из OM-B неясно. Показано для всех."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Do the DESCENT CHECKLIST."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "app",
+   "title": "Approach Procedure",
+   "section": "2.2.39",
+   "pages": {
+    "ch": "103–106",
+    "pdf": "171–174"
+   },
+   "trigger": [
+    "The Approach Procedure is normally started at transition level."
+   ],
+   "intro": [
+    "Complete the Approach Procedure before: the initial approach fix, or the start of radar vectors to the final approach course, or the start of a visual approach"
+   ],
+   "who": "PF / PM",
+   "callouts": [],
+   "rows": [
+    {
+     "who": "-",
+     "panel": "[General] Approach",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "103",
+      "pdf": "171"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "V",
+       "tag": "",
+       "text": "PF shall guard the throttle from RA 2500 both manual and automatic flight."
+      },
+      {
+       "k": "V",
+       "tag": "T:3741",
+       "text": "(UP-B3741) For an instrument approach using IAN, select the approach procedure on the ARRIVALS page. Select the G/S prompt OFF if flying an ILS approach where the G/S transmitter is inoperative or when the G/S data is unreliable. Do not manually build the approach to add waypoints to the selected FMC procedure."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "When using QFE, the use of LNAV/VNAV and IAN are not authorized."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "For a GLS approach, select the appropriate GLS channel."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "For an ILS, LOC, BCRS, SDF or LDA approach, select the appropriate localizer frequency."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "For a BCRS approach, enter the front course in the Mode Control Panel COURSE window. Do not select VOR/LOC."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "For all other approaches, select a VOR frequency in both VHF control panels."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] 10,000 feet MSL (FL100)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104",
+      "pdf": "172"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "K",
+       "tag": "",
+       "text": "FL100 PROCEDURE"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "TEN THOUSAND FEET PROCEDURE"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Weather radar TERR or WXR"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] 10,000 feet MSL (FL100)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104",
+      "pdf": "172"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "At or above 10,000 feet MSL, set the INBOARD/FIXED LANDING to ON and TURNOFF light switches as required."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "LOGO light –ON ( at night)"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "CHIME ONLY (use as essential), or FASTEN SEAT BELT sign OFF then ON and leave in ON position."
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Weather radar",
+       "val": "TERR"
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] If AUTOLAND is expected",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104",
+      "pdf": "172"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If AUTOLAND is expected call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "START APU"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] If AUTOLAND is expected",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104",
+      "pdf": "172"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Start APU and when APU is available call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "APU IS AVALIABLE"
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[PF/PM] Transition level",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104",
+      "pdf": "172"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "At transition level (or when cleared to an altitude) set and crosscheck the altimeters. PM call: “TRANSITION LEVEL”"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Transition level",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104",
+      "pdf": "172"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "K",
+       "tag": "",
+       "text": "TRANSITION LEVEL"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Reset altimeter to QNH (QFE) and call"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "QNH (QFE) SET"
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Transition level",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104",
+      "pdf": "172"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "ALTIMETERS RESET QNH (QFE)___"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Reset altimeter to QNH (QFE), call"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "QNH (QFE)__SET"
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "From IAF PF has on CDU PROGRESS page 4 /4 as active page and PM has DESCENT page as active page. It is necessary to monitor lateral and longitudinal ANP, VNAV performance, etc."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Approach procedure and checklist",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104",
+      "pdf": "172"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "APPROACH PROCEDURE"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "APPROACH CHECKLIST"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Approach procedure and checklist",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104",
+      "pdf": "172"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Check course and frequency for active runway and selected type of approach."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Do “APPROACH CHECKLIST”"
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[PF/PM] Approach procedure and checklist",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104",
+      "pdf": "172"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "V",
+       "tag": "",
+       "text": "If ANP is acceptable (normally for aircraft equipped with GPS update) and additional update from VOR of destination airport within 25 NM is not required, combined callout “APPROACH SET UP, APPROACH CHECKIST” is acceptable."
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[PF/PM] Less than 20 NM to landing RW (Approach set up)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104",
+      "pdf": "172"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "When total track distance to landing RW on PROGRESS page CDU <20 NM or aircraft on heading to intercept the final approach course (distance 3 NM or less) to RW extension."
+      }
+     ]
+    },
+    {
+     "who": "PF",
+     "panel": "[PF/PM] Less than 20 NM to landing RW (Approach set up)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104–105",
+      "pdf": "172–173"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "APPROACH SET UP"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Use CMAPS abbreviation"
+      },
+      {
+       "k": "X",
+       "tag": "T:3721",
+       "text": "(UP-B3721) HSI Switches set VOR/ILS"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "C – check that course (both) for the approach is set;"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "M – check that both VHF NAV is set MANUAL or check ACTIVE mode."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "A – Push APP or VOR/LOC mode on MCP as required and call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "APP"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "VOR/LOC"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "P – Engage second autopilot if needed"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "S – check STBY ADI in APP mode if applicable"
+      }
+     ]
+    },
+    {
+     "who": "PM",
+     "panel": "[PF/PM] Less than 20 NM to landing RW (Approach set up)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "104–105",
+      "pdf": "172–173"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Do “APPROACH SET UP”"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Use CMAPS abbreviation"
+      },
+      {
+       "k": "X",
+       "tag": "T:3721",
+       "text": "(UP-B3721) HSI Switches set VOR/ILS"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "C – check that course (both) for the approach is set;"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "M – set both VHF NAV in MANUAL or check ACTIVE mode. ILS/VOR FREQ (PF side) is tuned and identified."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "ILS/VOR IDENTIFED"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "A – Check APP or VOR/LOC mode on MCP as required and call"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "G/S and VOR/LOC ARMED"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "VOR/LOC ARMED"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "P – Check engagement of second autopilot"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "S – set STBY ADI in APP mode if applicable"
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[General] Flap Extension Schedule",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "105",
+      "pdf": "173"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "V",
+       "tag": "CL",
+       "text": "(CL) Flap Extension Schedule. Current Flap Position Up: At Speed (knots) a*/b*/c* 210 - 220 - 230, Select Flaps 1, Command Speed for Selected Flaps 190 - 200 - 210"
+      },
+      {
+       "k": "V",
+       "tag": "CL",
+       "text": "(CL) Current Flap Position 1: At Speed 190-200-210, Select Flaps 5, Command Speed 180 - 190 - 200"
+      },
+      {
+       "k": "V",
+       "tag": "CL",
+       "text": "(CL) Current Flap Position 5: At Speed 180- 190-200, Select Flaps 10, Command Speed 170 - 180 - 190"
+      },
+      {
+       "k": "V",
+       "tag": "CL",
+       "text": "(CL) Current Flap Position 10: At Speed 170 - 180 - 190, Select Flaps 15, Command Speed 150 - 160 - 170"
+      },
+      {
+       "k": "V",
+       "tag": "CL",
+       "text": "(CL) Current Flap Position 15: At Speed 150 - 160 - 170, Select Flaps 25, Command Speed 140 - 150 - 160"
+      },
+      {
+       "k": "V",
+       "tag": "CL",
+       "text": "(CL) Current Flap Position 25: At Speed 140 - 150 - 160, Select Flaps 30 or 40, Command Speed (VREF30 or VREF40) + wind additives"
+      },
+      {
+       "k": "V",
+       "tag": "CL",
+       "text": "a* = At and below 53,070 kgs (117000lbs). b* = Above 53,070 kgs (117000 lbs) and up to 62,823 kgs (138501 lbs). c* = Above 62,823 kgs (138501 lbs)."
+      },
+      {
+       "k": "V",
+       "tag": "NG",
+       "text": "(NG) Flap Extension Schedule. Current Flap Position Up: At Speed tape “UP”, Select Flaps 1, Command Speed “1”"
+      },
+      {
+       "k": "V",
+       "tag": "NG",
+       "text": "(NG) Current Flap Position 1: At Speed tape “1”, Select Flaps 5, Command Speed “5”"
+      },
+      {
+       "k": "V",
+       "tag": "NG",
+       "text": "(NG) Current Flap Position 5: At Speed tape “5”, Select Flaps 15, Command Speed “15”"
+      },
+      {
+       "k": "V",
+       "tag": "NG",
+       "text": "(NG) Current Flap Position 15: At Speed tape “15”, Select Flaps 30 or 40, Command Speed (VREF30 or VREF40) + wind additives."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Procedure: “GEAR DOWN, FLAPS 15” configuration must be selected no later than 5 nm from runway threshold to achieve a stabilized approach landing configuration during instrument approach."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Recommendation: To assist in identification of “FLAPS 1”, “FLAPS 5” and “GEAR DOWN, FLAPS 15” configurations you may use the following technique: Select FIX page on CDU; Enter the RWXX waypoint as a fix (active runway threshold from LEG PAGE); Enter a 10 nm ring around from active runway threshold; Enter a 5 nm ring around from active runway threshold; Also, RW heading and RW back course may be entered to display the RW centerline extensions."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "Some approaches may require establishing final approach configuration earlier to permit a stabilized approach."
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[PF/PM] Before 10 nm ring (FLAPS 1 / FLAPS 5)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "105–106",
+      "pdf": "173–174"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Before 10 nm ring which defines “FLAPS 1(5)” configuration point:"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "From IAF PF should select PROGRESS PAGE 4/4 to monitor ANP (CL) monitor RNP/ANP in ND (NG) to make decision continue use LNAV or change to HDG SEL;"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Select “FLAPS 1”, when decelerating through the flaps up maneuvering speed;"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "When appropriate, select the next flap position and then set the airspeed cursor to that flap maneuvering speed;"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Select “FLAPS 5” (usually approximately 3 nm before FAF);"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "From FAF PM use PROGRESS PAGE 2/4 to monitor Head (Tail) Wind Component to do VREF correction."
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "[PF/PM] 8 nm / radio altitude 2500 feet (not later than 5 nm)",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "106",
+      "pdf": "174"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "At distance from threshold 8 nm when radio altimeter is alive and radio altitude is 2500 feet but not later than 5 nm ring from threshold, call"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "GEAR DOWN, FLAPS 15"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Select “GEAR DOWN, FLAPS 15”;"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Select landing flaps configuration and approach speed."
+      }
+     ]
+    }
+   ]
   }
  ],
  "checklists": {
@@ -16337,6 +18446,122 @@ window.OMB = {
       "item": "AFTER TAKEOFF ALTIMETERS: ALTIMETERS",
       "val": "STD, X-CHECKED",
       "who": "PM"
+     }
+    ]
+   }
+  },
+  "desc": {
+   "phase": "desc",
+   "name": "DESCENT",
+   "CL": {
+    "src": "Appendix 1 Normal Checklist B737-300/500 (Classic)",
+    "pdf": "417",
+    "page": "Page 1",
+    "items": [
+     {
+      "item": "PRES-TION",
+      "val": "CAB ALT_, LAND ALT__",
+      "who": "PM"
+     },
+     {
+      "item": "*PRESSURIZATION (For UP-B3721)",
+      "val": "LAND ALT__",
+      "who": "PM"
+     },
+     {
+      "item": "RECALL",
+      "val": "CHECKED",
+      "who": "L R"
+     },
+     {
+      "item": "AUTOBRAKE",
+      "val": "SELECTED__",
+      "who": "PM"
+     },
+     {
+      "item": "LANDING DATA",
+      "val": "VREF__, MINIMUMS__",
+      "who": "L R"
+     },
+     {
+      "item": "APP BRIEFING",
+      "val": "COMPLETED",
+      "who": "PF"
+     }
+    ]
+   },
+   "NG": {
+    "src": "Appendix 3 Normal Checklist B737-700/800 (NG)",
+    "pdf": "422",
+    "page": "Page 6",
+    "items": [
+     {
+      "item": "PRESSURIZATION",
+      "val": "LAND ALT__",
+      "who": "PM"
+     },
+     {
+      "item": "RECALL",
+      "val": "CHECKED",
+      "who": "L R"
+     },
+     {
+      "item": "AUTOBRAKE",
+      "val": "SELECTED__",
+      "who": "PM"
+     },
+     {
+      "item": "LANDING DATA",
+      "val": "VREF__, MINIMUMS__",
+      "who": "L R"
+     },
+     {
+      "item": "APP BRIEFING",
+      "val": "COMPLETED",
+      "who": "PF"
+     }
+    ]
+   }
+  },
+  "app": {
+   "phase": "app",
+   "name": "APPROACH",
+   "CL": {
+    "src": "Appendix 1 Normal Checklist B737-300/500 (Classic)",
+    "pdf": "417",
+    "page": "Page 1",
+    "items": [
+     {
+      "item": "ALTIMETERS",
+      "val": "QNH/QFE___",
+      "who": "L R"
+     },
+     {
+      "item": "*HSI SWITCHES (For UP-B3721)",
+      "val": "VOR/ILS",
+      "who": "L R"
+     },
+     {
+      "item": "VHF NAV",
+      "val": "FREQ__ SET&X-CHECKED",
+      "who": "L R"
+     }
+    ]
+   },
+   "NG": {
+    "src": "Appendix 3 Normal Checklist B737-700/800 (NG)",
+    "pdf": "422",
+    "page": "Page 6",
+    "items": [
+     {
+      "item": "ALTIMETERS",
+      "val": "QNH/QFE___",
+      "who": "L R"
+     },
+     {
+      "item": "VHF NAV",
+      "val": "FREQ___&X-CHEKED",
+      "who": "L R"
      }
     ]
    }
