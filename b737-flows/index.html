@@ -88,6 +88,8 @@ body.print .slide { margin: 0; padding: 0; max-width: none; break-after: page; }
 body.print .slide svg { box-shadow: none; border-radius: 0; width: 100%; height: auto; max-height: 188mm; }
 body.print .txt { max-width: none; padding: 0; }
 body.print .st, body.print .bx { break-inside: avoid; }
+.cheat{border-collapse:collapse;width:100%;font-size:15px}.cheat td{padding:4px 8px;border-bottom:1px solid #e3e7ef;vertical-align:top}.cheat .n{display:inline-block;min-width:26px;padding:1px 6px;border-radius:12px;color:#fff;font-weight:700;font-size:12px;text-align:center}.cheat .v{color:#c0262d;font-weight:800;white-space:nowrap}.cheat .k{color:#1d3f8f;font-weight:800}.cheat .x{font-style:italic;color:#22324f}.cheat .C{background:#fff4d6}.cheat .W{background:#fde8e8}.cheat .stg{background:#0b1f3f;color:#ffe27a;font-weight:800;padding:5px 10px}.cheat .p{color:#7a869e;font-size:12px;white-space:nowrap}
+.pbar button.on{background:#ffe27a}
 </style>
 </head>
 <body>
@@ -16644,11 +16646,28 @@ function shortTag(tag) {
   return tag.replace('+T:', ' + UP-B').replace(/,/g, ', UP-B');
 }
 function phase(id) { for (var i = 0; i < D.phases.length; i++) if (D.phases[i].id === id) return D.phases[i]; return null; }
-function rowsFor(ph, t) {
+
+/* ---------- КРАТКИЙ РЕЖИМ: only what is done by hand (switch → position), callouts, and the
+   conditions/instructions that contain a hand action. Verifications of lights, explanations and NOTEs
+   stay in the full OM-B text below the slides. Wording is never changed, lines are only hidden. ---------- */
+var SHORT = true;
+try { SHORT = localStorage.getItem('b737full') !== '1'; } catch (e) {}
+if (Q.full) SHORT = false;
+var SK_ACT = /^(\(NG\) |\(CL\) )?(If |When |At |After |Above 400|Set |Advance|Promptly advance|Push |Start |Select|Release|Move |Position|Engage|Remove hands|Reset|At VR, rotate|Repeat|Hand over|PF takes|Align|Reconfigure|Switch on|Adjust|Establish|Obtain|Call ground|Notify|Do |Check each trim|Check TR-1|Check GEN-1|Check the centre tank|Check VNAV|Check all altimeters|Captain or F\/O makes|Ask flight|Smoothly press|Hold the nose|Captain presses|The F\/O switches|Update the runway|Push the N1|Maintain light|Call: |Verify acceleration, proper|Verify T\/O configuration|Receive all clear|Advise Ground|and hold the TEST|Blank|\(NG\) Blank|Transponder Test|Airspeed Reference Bugs|Weather Radar Test|Ground Proximity)/;
+var SK_DROP = /^(Do the remaining actions|Leave the system|Do the Initial Data|When make OPT|Call out any abnormal|At thrust reduction height, call|At acceleration height, call|When TE Flaps|When conditions permit|After flap retraction is complete:|After flaps and slats retraction is complete check|At height 400|At speed V2|If the test fails|If an immediate turn|When gear lever is UP|At height 50 feet|When approaching a turn|At complex|At the beginning of taxiing|After F\/O Call|Allow )/;
+function shortKeep(l) {
+  if (l.k === 'A' || l.k === 'K' || l.k === 'C' || l.k === 'W') return true;
+  if (l.k !== 'X') return false;
+  var t = l.text.trim();
+  if (SK_DROP.test(t)) return false;
+  if (/^(If |When |At |After )/.test(t) && !/:$/.test(t) && !/^(At VR, rotate|At transition altitude, set|When entering the runway, set|When cleared for takeoff, set|When cleared to line up|At airports|If needed ENGINE|If during taxing|After engine is stable|After liftoff)/.test(t)) return false;
+  return SK_ACT.test(t) || /^After liftoff|^Establish a positive/.test(t);
+}
+function rowsFor(ph, t, full) {
   var out = [];
   ph.rows.forEach(function (r) {
     if (!applies(r.tag, t)) return;
-    var lines = r.lines.filter(function (l) { return applies(l.tag, t); });
+    var lines = r.lines.filter(function (l) { return applies(l.tag, t) && (full || !SHORT || shortKeep(l)); });
     if (lines.length) out.push({ who: r.who, panel: r.panel, page: r.page, tag: r.tag, lines: lines, n: out.length + 1, loc: r.loc });
   });
   return out;
@@ -17136,14 +17155,29 @@ function lineHTML(l) {
   return '<div class="bx ' + l.k + '">' + b + '<b>' + nm + '</b> ' + esc(l.text) + '</div>';
 }
 function textHTML(ph, t, open) {
-  var rows = rowsFor(ph, t);
+  var rows = rowsFor(ph, t, true);
   var steps = rows.map(function (r) { var w = ROLE[r.who] || ROLE['-']; return '<div class="st"><span class="n" style="background:' + w[1] + '">' + r.n + '</span><div><b>' + badge(r.tag) + esc(r.panel) + '</b>' + r.lines.map(lineHTML).join('') + '</div><div class="r">' + w[0] + '<br>стр. ' + r.page.ch + ' · PDF ' + r.page.pdf + '</div></div>'; }).join('');
   var calls = [];
   rows.forEach(function (r) { r.lines.forEach(function (l) { if (l.k === 'K') calls.push(r.n + '. “' + esc(l.text) + '”'); }); });
   ph.callouts.forEach(function (c) { calls.push(esc(c.who === 'C' ? 'Captain' : c.who) + ': “' + esc(c.text) + '”'); });
   var ck = D.checklists[ph.id] && D.checklists[ph.id][t];
   var o = open ? ' open' : '';
-  return '<details class="sec"' + o + '><summary>Текст процедуры (дословно OM-B ' + esc(ph.section) + ', стр. ' + esc(ph.pages.ch) + ')</summary><div class="sb"><p style="margin:6px 0 10px"><b>Когда:</b> ' + esc(ph.trigger.join(' ')) + '<br><b>Кто:</b> ' + esc(ph.who) + (ph.intro.length ? '<br>' + esc(ph.intro.join(' ')) : '') + '</p>' + steps + '</div></details>' +
+  var sr = rowsFor(ph, t, false), SR = SHORT ? sr : (function () { SHORT = true; var x = rowsFor(ph, t, false); SHORT = false; return x; })();
+  var lastSt = '';
+  var cheat = '<table class="cheat">' + SR.map(function (r) {
+    var w = ROLE[r.who] || ROLE['-'], m = r.panel.match(/^\[(.+?)\]\s*(.*)$/), hd = '';
+    if (m) { var st = (m[1] === 'PF/PM' ? '' : m[1] + ' — ') + m[2]; if (st !== lastSt) hd = '<tr><td colspan="4" class="stg">' + esc(st) + '</td></tr>'; lastSt = st; }
+    return hd + r.lines.map(function (l, i) {
+      var who = i ? '' : '<span class="n" style="background:' + w[1] + '">' + r.n + '</span>';
+      var tg = (l.tag || (i ? '' : r.tag)) ? badge(l.tag || r.tag) : '';
+      if (l.k === 'A') return '<tr><td>' + who + '</td><td>' + tg + '<b>' + esc(l.item) + '</b></td><td class="v">' + esc(l.val) + '</td><td class="p">' + (i ? '' : esc(w[0]) + ' · ' + r.page.ch) + '</td></tr>';
+      if (l.k === 'K') return '<tr><td>' + who + '</td><td colspan="2" class="k">' + tg + '“' + esc(l.text) + '”</td><td class="p">' + (i ? '' : esc(w[0]) + ' · ' + r.page.ch) + '</td></tr>';
+      if (l.k === 'C' || l.k === 'W') return '<tr><td>' + who + '</td><td colspan="2" class="' + l.k + '">' + tg + (l.k === 'C' ? 'CAUTION: ' : 'WARNING: ') + esc(l.text) + '</td><td class="p"></td></tr>';
+      return '<tr><td>' + who + '</td><td colspan="2" class="x">' + tg + esc(l.text) + '</td><td class="p">' + (i ? '' : esc(w[0]) + ' · ' + r.page.ch) + '</td></tr>';
+    }).join('');
+  }).join('') + '</table>';
+  return '<details class="sec" open><summary>✋ Кратко: что делать руками (дословно OM-B ' + esc(ph.section) + ')</summary><div class="sb">' + cheat + '</div></details>' +
+    '<details class="sec"' + o + '><summary>Полный текст OM-B ' + esc(ph.section) + ', стр. ' + esc(ph.pages.ch) + ' (с проверками ламп и NOTE)</summary><div class="sb"><p style="margin:6px 0 10px"><b>Когда:</b> ' + esc(ph.trigger.join(' ')) + '<br><b>Кто:</b> ' + esc(ph.who) + (ph.intro.length ? '<br>' + esc(ph.intro.join(' ')) : '') + '</p>' + steps + '</div></details>' +
     '<details class="sec"' + o + '><summary>Callouts</summary><div class="sb">' + (calls.length ? calls.map(function (c) { return '<div class="ln">' + c + '</div>'; }).join('') : '<div class="none">В тексте OM-B ' + esc(ph.section) + ' callouts нет.</div>') + '</div></details>' +
     '<details class="sec"' + o + '><summary>Checklist</summary><div class="sb">' + (ck ? '<p>' + esc(ck.src) + ' · PDF ' + esc(ck.pdf) + '</p>' + ck.items.map(function (x) { return '<div class="ln a">' + esc(x.item) + ' …… <span class="v">' + esc(x.val) + '</span> · ' + esc(x.who) + '</div>'; }).join('') : '<div class="none">OM-B не указывает checklist для этой процедуры.</div>') + '</div></details>' +
     '<details class="sec"' + o + '><summary>Flow по памяти</summary><div class="sb"><ol style="margin-left:22px">' + rows.map(function (r) { var a = r.lines.filter(function (l) { return l.k === 'A'; })[0]; return '<li>' + esc(a ? a.item : r.panel) + '</li>'; }).join('') + '</ol></div></details>';
@@ -17240,7 +17274,7 @@ function openProc(id) {
   var meta = META(id), ph = phase(id), el = document.getElementById('proc'), k = ORDER.indexOf(id), h = '';
   h += '<div class="pbar"><b>' + esc(meta.t) + ' · OM-B ' + esc(meta.sec) + ' · стр. ' + esc(meta.ch) + '</b>' +
        '<button data-a="prev"' + (k ? '' : ' disabled') + '>← Пред. процедура</button><button data-a="next"' + (k < ORDER.length - 1 ? '' : ' disabled') + '>След. процедура →</button>' +
-       '<button data-a="open">Развернуть всё</button><button data-a="close">Свернуть всё</button><button class="dark" data-a="x">✕ Карта</button></div>';
+       '<button data-a="mode" class="' + (SHORT ? 'on' : '') + '" title="Кратко: только действия руками и callouts. Полный: весь текст OM-B на слайдах">' + (SHORT ? '✋ Кратко · показать полный OM-B' : '📖 Полный OM-B · показать кратко') + '</button><button data-a="open">Развернуть всё</button><button data-a="close">Свернуть всё</button><button class="dark" data-a="x">✕ Карта</button></div>';
   if (!ph || !(LOC_READY(id) || isProfile(ph))) {
     h += '<div class="txt" style="padding-top:20px"><div class="none">' + (ph ? 'Иллюстрации этой процедуры в новом стиле — на следующем этапе. Текст ниже.' : 'Процедура OM-B ' + esc(meta.sec) + ' будет заполнена на следующем этапе.') + '</div></div>';
     if (ph) h += '<div class="txt">' + textHTML(ph, type, false) + '</div>';
@@ -17259,6 +17293,7 @@ document.getElementById('proc').addEventListener('click', function (e) {
     if (act === 'prev' && k > 0) openProc(ORDER[k - 1]);
     if (act === 'next' && k < ORDER.length - 1) openProc(ORDER[k + 1]);
     if (act === 'open' || act === 'close') [].forEach.call(document.querySelectorAll('#proc details'), function (d) { d.open = act === 'open'; });
+    if (act === 'mode') { SHORT = !SHORT; try { localStorage.setItem('b737full', SHORT ? '0' : '1'); } catch (e3) {} openProc(cur); return; }
     if (act === 'x') { document.getElementById('proc').classList.remove('open'); try { history.replaceState(null, '', '#' + type); } catch (e2) {} }
     return;
   }
