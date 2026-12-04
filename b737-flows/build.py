@@ -78,7 +78,7 @@ LOC = {
     [],
     ('aft', 550, 1250, 765, 2310),     # 11 Transponder
     [], [], [], [], [],
-    ('ovh', 1100, 2065, 900, 1002),    # 17 STROBE light
+    ('ovh', 1050, 2075, 928, 1002),    # 17 STROBE light (POSITION STROBE & STEADY)
     [], [],
     ('ovh', 250, 2065, 600, 1002),     # 20 LANDING light switches
     [], [],
@@ -378,6 +378,101 @@ LOC_CHECK['pfo'] = {
   (34, 0, 'CL'): 'Метка на приборах стороны F/O (сторону OM-B не указывает).',
   (34, 0, 'NG'): 'Метка на PFD стороны F/O (сторону OM-B не указывает).',
 }
+
+
+# Batch 7: After Landing ... Electrical Power Down (one entry per row, see data/batch7.txt)
+LOC.update({
+  'aland': [
+    [],                                         # 0 engine cooldown (NOTE)
+    ('aft', 330, 130, 657, 1782),               # 1 SPEEDBRAKE lever (C)
+    ('aft', 330, 130, 657, 1782),               # 2 F/O verifies SPEEDBRAKE lever DOWN
+    ('ovh', 880, 1012, 855, 535),               # 3 PITOT STATIC / PROBE HEAT
+    [('ovh', 190, 2075, 530, 1000), ('ovh', 297, 2075, 592, 1000)],  # 4 retractable/outboard, landing/inboard/fixed
+    ('ovh', 488, 2075, 677, 1002),              # 5 TAXI light
+    ('ovh', 1210, 1845, None, None),            # 6 Flight/Ground switch (as installed)
+    None,                                       # 7 exterior lights as needed
+    ('ovh', 635, 2080, 780, 985),               # 8 ENGINE START switches
+    ('ovh', 1050, 2075, 928, 1002),             # 9 STROBE
+    ('ip', 1182, 525, 805, 1320),               # 10 AUTOBRAKE
+    ('aft', 765, 270, 857, 1875),               # 11 Flap lever
+    ('aft', 380, 420, 685, 1935),               # 12 Stabilizer trim
+    ('ip', 1000, 665, 765, 2212),               # 13 Weather radar
+    ('aft', 550, 1250, 765, 2310),              # 14 Transponder
+    ('ovh', 530, 2095, 696, 1015),              # 15 APU
+    ('ip', None, None, 668, 1340),              # 16 (NG) ISFD
+    ('ip', 735, 410, None, None),               # 17 (CL) standby horizon
+    None,                                       # 18 verify
+  ],
+  'park': [
+    None, None, None,                           # 0 stand entry, 1 taxi in, 2 PA
+    ('ovh', 465, 1815, 646, 887),               # 3 APU on busses (APU GEN)
+    ('aft', 385, 610, 683, 2042),               # 4 parking brake
+    ('aft', 545, 520, 760, 2056),               # 5 both engines shut down (start levers)
+    ('ovh', 912, 1440, 857, 715),               # 6 hydraulic system A pumps
+    None,                                       # 7 ground crew
+  ],
+  'shut': [
+    ('aft', 385, 610, 683, 2042),               # 0 Parking brake
+    [('ovh', 465, 1815, 646, 887), ('ovh', 460, 1635, 666, 807)],   # 1 APU GEN bus / GRD POWER
+    ('aft', 545, 520, 760, 2056),               # 2 Engine start levers
+    None,                                       # 3 towing (C)
+    ('ovh', 912, 1440, 857, 715),               # 4 System A hydraulic pumps (towing)
+    None, None,                                 # 5 towing brake, 6 parking position call
+    ('ovh', 717, 1650, 782, 818),               # 7 FASTEN BELTS
+    ('ovh', 1125, 2075, 960, 1002),             # 8 ANTI COLLISION
+    ('ovh', 165, 1760, 530, 900),               # 9 FUEL PUMPS
+    ('ovh', 485, 1170, None, None),             # 10 (CL) GALLEY
+    ('ovh', None, None, 712, 627),              # 11 (NG) IFE/PASS SEAT
+    [('ovh', 850, 1242, 840, 635), ('ovh', 976, 1252, 892, 635)],   # 12 wing / engine anti-ice
+    [('ovh', 820, 1430, 825, 715), ('ovh', 910, 1430, 866, 715)],   # 13 engine / electric hydraulic pumps
+    ('ovh', 1290, 1345, 961, 655),              # 14 RECIRC FAN
+    [('ovh', 1115, 1480, None, None), ('ovh', 1300, 1480, None, None)],  # 15 (CL) packs
+    ('ovh', None, None, 958, 717),              # 16 (NG) packs
+    ('ovh', 1210, 1500, None, None),            # 17 (CL) isolation valve
+    ('ovh', None, None, 1000, 757),             # 18 (NG) isolation valve
+    [('ovh', 1110, 1640, 958, 780), ('ovh', 1190, 1635, 991, 780)],   # 19 engine bleeds / APU bleed
+    ('ovh', 1100, 2075, 930, 1002),             # 20 exterior lights
+    ('ip', 750, 95, 780, 1175),                 # 21 FLIGHT DIRECTOR (MCP)
+    ('aft', 550, 1250, 765, 2310),              # 22 Transponder
+    ('aft', 385, 610, 683, 2042),               # 23 Parking brake release
+    ('ovh', 530, 2095, 696, 1015),              # 24 APU switch
+    ('aft', 830, 1765, 930, 2510),              # 25 Flight deck door
+    None, None, None, None,                     # 26-29 checklist, logbook, documents
+  ],
+  'secure': [
+    ('ovh', 462, 585, 663, 290),                # 0 IRS
+    ('ovh', None, None, 678, 627),              # 1 (NG) CAB/UTIL
+    ('ovh', None, None, 712, 627),              # 2 (NG) IFE/PASS SEAT
+    ('ovh', 485, 1170, None, None),             # 3 (CL) GALLEY
+    ('ovh', 697, 1535, 767, 770),               # 4 EMERGENCY EXIT LIGHTS
+    ('ovh', 900, 942, 865, 492),                # 5 WINDOW HEAT
+    [('ovh', 1115, 1480, 958, 717), ('ovh', 1190, 1635, 991, 780)],   # 6 PACKS / APU BLEED
+    ('ip', 188, 377, None, None),               # 7 (CL) airspeed bugs
+    ('ip', 545, 370, None, None),               # 8 (CL) altimeter markers
+    ('ip', 85, 500, 165, 1420),                 # 9 CLOCK
+    None, None,                                 # 10 flight deck lighting, 11 EFIS/DU/FMC dim
+    ('aft', 165, 1440, 630, 2270),              # 12 ACP
+    None, None,                                 # 13-14 checklist
+  ],
+  'epd': [
+    ('ovh', 530, 2095, 696, 1015),              # 0 APU / GRD POWER
+    ('ovh', 395, 1157, 632, 625),               # 1 BATTERY
+    ('ovh', 390, 1100, 632, 592),               # 2 DC meter selector
+  ],
+})
+LOC_CHECK['aland'] = {
+  (3, 0, 'CL'): 'На Classic-макете у PITOT STATIC HEAT положения OFF/ON (AUTO нет), а OM-B пишет AUTO. ⚠ проверить',
+  (4, 1, 'NG'): 'На NG-макете метка у FIXED landing lights.',
+  (12, 0, 'CL'): 'Метка на колесе STAB TRIM / шкале у РУД. ⚠ проверить', (12, 0, 'NG'): 'Метка на шкале STAB TRIM у рукоятки триммера. ⚠ проверить',
+  (17, 0, 'CL'): 'Метка на standby horizon (резервный авиагоризонт); переключатель approach mode на макете не подписан. ⚠ проверить',
+}
+LOC_CHECK['shut'] = {
+  (19, 0, 'CL'): 'Метка на ENG 1 BLEED; ENG 2 BLEED — справа в том же ряду.', (19, 0, 'NG'): 'Метка на ENG 1 BLEED; ENG 2 BLEED — справа в том же ряду.',
+  (13, 0, 'CL'): 'Метка на ENG 1 (A); ENG 2 (B) — крайний правый в ряду.', (13, 0, 'NG'): 'Метка на ENG 1 (A); ENG 2 (B) — крайний правый в ряду.',
+  (21, 0, 'CL'): 'Метка на F/D switch стороны Captain на MCP; второй F/D — справа на MCP.', (21, 0, 'NG'): 'Метка на MCP; F/D switches — по краям MCP. ⚠ проверить',
+}
+LOC_CHECK['secure'] = {(6, 0, 'NG'): 'Метка на L PACK; R PACK — справа в том же ряду.', (6, 0, 'CL'): 'Метка на L PACK; R PACK — справа в том же ряду.'}
+LOC_CHECK['epd'] = {(2, 0, 'CL'): 'DC meter selector — поворотный селектор над BAT switch на electrical panel.', (2, 0, 'NG'): 'DC meter selector — поворотный селектор под DC/AC дисплеем на electrical panel.'}
 
 
 def attach_locs(phases):

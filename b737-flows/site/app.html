@@ -97,6 +97,13 @@ body.print .st, body.print .bx { break-inside: avoid; }
 .mapcard .mc-pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 16px}.mapcard .mc-pts .mc-h{grid-column:1/-1}
 .mapcard .mc-pt{border-left:3px solid #d62828;padding-left:8px}.mapcard .mc-pt b{color:#1d3f8f}.mapcard .mc-pt li{color:#d62828}.mapcard .mc-pt small{color:#7a869e}
 @media(max-width:700px){.mapcard .mc-cols{grid-template-columns:1fr}}
+.schgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:16px;margin:10px 0 24px}
+figure.sch{margin:0;background:#fff;border:1px solid #c8d0de;border-radius:12px;padding:10px;cursor:zoom-in}
+figure.sch img{width:100%;display:block}figure.sch figcaption{font-size:14px;color:#44526e;margin-top:6px}figure.sch b{color:#0b1f3f}
+.schbig{position:fixed;inset:0;background:rgba(8,16,32,.92);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.schbig img{max-width:100%;max-height:calc(100vh - 70px);background:#fff;border-radius:6px}.schbig div{color:#fff;margin-top:8px;font-size:15px}.schbig b{color:#ffe27a}
+#pAPP h2{font-size:20px;color:#0b1f3f;margin-top:18px}
+@media(max-width:600px){.schgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1017,7 +1024,20 @@ function diffHTML() {
   }); });
   return '<h1>Отличия Classic vs NG</h1><p>Только строки OM-B с пометками (CL), (NG) или бортами. Пока по заполненным процедурам.</p><table class="diff"><tr><th>Раздел</th><th>Панель</th><th>Classic</th><th>NG</th></tr>' + rows.join('') + '</table>';
 }
-function appHTML() { return '<h1>Заходы на посадку</h1><p>Профиль каждого захода (точки, плашки PF | PM) — на следующем этапе.</p><div class="cards">' + M.approaches.map(function (a) { return '<div><b>' + esc(a.t) + '</b><br><small>OM-B ' + a.sec + ' · стр. ' + a.ch + ' (PDF ' + pdf(a.ch) + ')</small></div>'; }).join('') + '</div>'; }
+var SCH = [null, 'REJECTED TAKEOFF', 'ENGINE FAILURE AFTER V1', 'ENGINE FIRE, SEVERE DAMAGE OR SEPARATION AFTER V1', 'ANY FAILURE AFTER V1', 'SPECIAL VMC PROCEDURE FOR ENGINE FIRE AFTER V1', 'EMERGENCY DESCENT', 'ANY FAILURE AT CRUISE', 'ENGINE FAULT ON FINAL APPROACH', 'CAT I ILS APPROACH', 'CAT II/III APPROACH (AUTOLAND)', 'SINGLE ENGINE ILS APPROACH', 'NON-PRECISION APPROACH (using V/S)', 'NON-PRECISION APPROACH (using VNAV)', 'SINGLE ENGINE NON-PRECISION APPROACH', 'CIRCLING APPROACH', 'SINGLE ENGINE CIRCLING APPROACH', 'VISUAL APPROACH', 'GO AROUND', 'SINGLE ENGINE GO AROUND', 'ENGINE FAILURE DURING GO AROUND', 'ENGINE FIRE OR SEVERE DAMAGE DURING GO AROUND', 'ONE ENGINE INOPERATIVE CRUISE / DRIFTDOWN'];
+function schFig(n) { return '<figure class="sch" data-sch="' + n + '"><img loading="lazy" alt="OM-B 3.8 схема ' + n + '" src="' + (window.SCHEMES ? SCHEMES[n - 1] : 'schemes/s' + (n < 10 ? '0' : '') + n + '.jpg') + '"><figcaption><b>' + n + ' – ' + esc(SCH[n]) + '</b> · OM-B 3.8, стр. 3-' + (21 + n) + ' (PDF ' + (270 + 21 + n) + ')</figcaption></figure>'; }
+function appHTML() {
+  function grp(t, ns) { return '<h2>' + t + '</h2><div class="schgrid">' + ns.map(schFig).join('') + '</div>'; }
+  return '<h1>Заходы на посадку — OM-B 3.8 Schemes</h1><p>Схемы вставлены из OM-B без изменений (страницы повернуты горизонтально). Нажмите на схему — откроется крупно.</p>' +
+    grp('Заходы', [9, 10, 11, 12, 13, 14, 15, 16, 17]) + grp('Уход на второй круг', [18, 19, 20, 21]) + grp('Отказ на заходе', [8]) +
+    grp('Остальные схемы 3.8 (взлёт, крейсер, снижение)', [1, 2, 3, 4, 5, 6, 7, 22]) +
+    '<h2>Тексты процедур захода (OM-B 2.2.41–2.2.47)</h2><div class="cards">' + M.approaches.map(function (a) { return '<div><b>' + esc(a.t) + '</b><br><small>OM-B ' + a.sec + ' · стр. ' + a.ch + ' (PDF ' + pdf(a.ch) + ')</small></div>'; }).join('') + '</div>';
+}
+document.getElementById('pAPP').addEventListener('click', function (e) {
+  var f = e.target.closest ? e.target.closest('figure.sch') : null; if (!f) return;
+  var o = document.createElement('div'); o.className = 'schbig'; o.innerHTML = '<img src="' + f.querySelector('img').src + '"><div>' + f.querySelector('figcaption').innerHTML + ' · нажмите, чтобы закрыть</div>';
+  o.onclick = function () { o.remove(); }; document.body.appendChild(o);
+});
 function setTab(t) {
   [].forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.getAttribute('data-t') === t); });
   [].forEach.call(document.querySelectorAll('.page'), function (p) { p.classList.toggle('on', p.id === 'p' + t); });

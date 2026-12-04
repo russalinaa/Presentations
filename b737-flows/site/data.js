@@ -14043,12 +14043,12 @@ window.OMB = {
      "loc": {
       "CL": {
        "img": "ovh",
-       "x": 1100,
-       "y": 2065
+       "x": 1050,
+       "y": 2075
       },
       "NG": {
        "img": "ngovh",
-       "x": 900,
+       "x": 928,
        "y": 1002
       }
      }
@@ -17819,6 +17819,2594 @@ window.OMB = {
      ]
     }
    ]
+  },
+  {
+   "id": "aland",
+   "title": "After Landing Procedure",
+   "section": "2.2.53",
+   "pages": {
+    "ch": "147",
+    "pdf": "215"
+   },
+   "trigger": [
+    "Start the After Landing Procedure when clear of the active runway and SPEEDBRAKE is retracted."
+   ],
+   "intro": [
+    "The aircraft that is exiting or crossing a runway is considered to be “clear” when all parts of that aircraft are beyond the runway side stripe marking.",
+    "If instructions have not been received from ATC, stop the aircraft after clearing the runway, contact ATC and obtain taxi clearance."
+   ],
+   "who": "C / F/O",
+   "callouts": [],
+   "rows": [
+    {
+     "who": "-",
+     "panel": "Engine cooldown",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "N",
+       "tag": "",
+       "text": "Engine cooldown recommendations: Run the engines for at least 3 minutes. Use a thrust setting normally used for taxi operations. Routine cooldown times less than 3 minutes are not recommended."
+      }
+     ]
+    },
+    {
+     "who": "C",
+     "panel": "Speedbrake",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "When Captain moves the SPEEDBRAKE lever is DOWN or call:"
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "SPEEDBRAKE lever",
+       "val": "DOWN",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 330,
+         "y": 130
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 657,
+         "y": 1782
+        }
+       }
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "AFTER LANDING PROCEDURE"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "When Captain moves the SPEEDBRAKE lever is DOWN and active runway is vacated or call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "AFTER LANDING PROCEDURE"
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Speedbrake",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Do AFTER LANDING PROCEDURE"
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify that SPEEDBRAKE lever is DOWN and start AFTER LANDING PROCEDURE"
+      }
+     ],
+     "loc": {
+      "CL": {
+       "img": "aft",
+       "x": 330,
+       "y": 130
+      },
+      "NG": {
+       "img": "ngped",
+       "x": 657,
+       "y": 1782
+      }
+     }
+    },
+    {
+     "who": "FO",
+     "panel": "Probe heat",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "PITOT STATIC/PROBE HEAT switches",
+       "val": "AUTO",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 880,
+         "y": 1012,
+         "check": "На Classic-макете у PITOT STATIC HEAT положения OFF/ON (AUTO нет), а OM-B пишет AUTO. ⚠ проверить"
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 855,
+         "y": 535
+        }
+       }
+      },
+      {
+       "k": "Q",
+       "tag": "",
+       "text": "В OM-B: «Set the PITOT STATIC/PROBE HEAT switches to AUTO». На Classic-макете у PITOT STATIC HEAT положения OFF/ON, AUTO нет. Перенесено дословно. ⚠ проверить"
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Landing lights",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "RETRACTABLE LANDING light switches or OUTBOARD LANDING light switches (if required) (as installed)",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 190,
+         "y": 2075
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 530,
+         "y": 1000
+        }
+       }
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "LANDING light switches or INBOARD LANDING light switches or FIXED LANDING light switches (as installed)",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 297,
+         "y": 2075
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 592,
+         "y": 1000,
+         "check": "На NG-макете метка у FIXED landing lights."
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Taxi light",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "TAXI light switch",
+       "val": "ON",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 488,
+         "y": 2075
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 677,
+         "y": 1002
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Flight/Ground switch",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Flight/Ground switch",
+       "val": "GRD (as installed)",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1210,
+         "y": 1845
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "Exterior lights",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Crew sets the exterior lights as needed."
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Engine start switches",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "ENGINE START switches",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 635,
+         "y": 2080
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 780,
+         "y": 985
+        }
+       }
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "If the Engine Anti–Ice system is operating - leave ENGINE START switches ON until engines shutdown and Engine Anti–Ice system is OFF."
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Strobe light",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "STROBE light switch",
+       "val": "OFF/STEADY",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1050,
+         "y": 2075
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 928,
+         "y": 1002
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Autobrake",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "AUTOBRAKE selector",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ip",
+         "x": 1182,
+         "y": 525
+        },
+        "NG": {
+         "img": "ngip",
+         "x": 805,
+         "y": 1320
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Flap lever",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Flap Lever",
+       "val": "UP (“15” if ice/slush accumulation possibility exists)",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 765,
+         "y": 270
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 857,
+         "y": 1875
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Stabilizer trim",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Stabilizer Trim",
+       "val": "5 units (for -800 shall be set 4 units)",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 380,
+         "y": 420,
+         "check": "Метка на колесе STAB TRIM / шкале у РУД. ⚠ проверить"
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 685,
+         "y": 1935,
+         "check": "Метка на шкале STAB TRIM у рукоятки триммера. ⚠ проверить"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Weather radar",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Weather radars (WXR/TERR)",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ip",
+         "x": 1000,
+         "y": 665
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 765,
+         "y": 2212
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Transponder",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Transponder",
+       "val": "Set as needed",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 550,
+         "y": 1250
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 765,
+         "y": 2310
+        }
+       }
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Maintain assigned code till arrival to the parking stand and select an active transponder setting (XPNDR or ALT ON as installed), but not a TCAS mode."
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "APU",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "APU",
+       "val": "Start (consider best time for start)",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 530,
+         "y": 2095
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 696,
+         "y": 1015
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "ISFD",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "NG",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(NG) ISFD APP button",
+       "val": "PUSH",
+       "loc": {
+        "NG": {
+         "img": "ngip",
+         "x": 668,
+         "y": 1340
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Standby horizon",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "CL",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(CL) Standby Horizon approach mode selector",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ip",
+         "x": 735,
+         "y": 410,
+         "check": "Метка на standby horizon (резервный авиагоризонт); переключатель approach mode на макете не подписан. ⚠ проверить"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "C",
+     "panel": "Verify",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "147",
+      "pdf": "215"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Verify After Landing procedural steps are completed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "park",
+   "title": "Parking Procedure",
+   "section": "2.2.54",
+   "pages": {
+    "ch": "148",
+    "pdf": "216"
+   },
+   "trigger": [
+    "After the After Landing Procedure, during taxi in to the parking stand."
+   ],
+   "intro": [],
+   "who": "C / F/O",
+   "callouts": [],
+   "rows": [
+    {
+     "who": "-",
+     "panel": "Stand entry",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "148",
+      "pdf": "216"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "N",
+       "tag": "",
+       "text": "Do not enter the stand if automatic stand entry guidance system is switched off or does not display correct information or ground marshaller is not present."
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "Taxi in",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "148",
+      "pdf": "216"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "During taxi in, LP monitors area in the front and left of the aircraft and RP keeps constant watch of the right side looking for the traffic and obstacles."
+      }
+     ]
+    },
+    {
+     "who": "CFO",
+     "panel": "If the aircraft must be towed (pushed back) to its parking stand",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "148",
+      "pdf": "216"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "N",
+       "tag": "",
+       "text": "If the aircraft must be towed (pushed back) to its parking stand, use the following procedure:"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If expecting towing or pushback make announcement (C or FO) “CABIN CREW EXPECT PUSHBACK” by PA;"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "CABIN CREW EXPECT PUSHBACK"
+      }
+     ]
+    },
+    {
+     "who": "CFO",
+     "panel": "APU on busses",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "148",
+      "pdf": "216"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Ensure that the APU is started and on busses;"
+      }
+     ],
+     "loc": {
+      "CL": {
+       "img": "ovh",
+       "x": 465,
+       "y": 1815
+      },
+      "NG": {
+       "img": "ngovh",
+       "x": 646,
+       "y": 887
+      }
+     }
+    },
+    {
+     "who": "CFO",
+     "panel": "Parking brake",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "148",
+      "pdf": "216"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Stop the aircraft and set the parking brake;"
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Parking brake",
+       "val": "Set",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 385,
+         "y": 610
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 683,
+         "y": 2042
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "CFO",
+     "panel": "Engines",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "148",
+      "pdf": "216"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Both engines",
+       "val": "Shut down",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 545,
+         "y": 520
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 760,
+         "y": 2056
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "CFO",
+     "panel": "Hydraulic panel",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "148",
+      "pdf": "216"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Both hydraulic system A pumps",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 912,
+         "y": 1440
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 857,
+         "y": 715
+        }
+       }
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Ensure that system A hydraulic pressure drops to zero;"
+      }
+     ]
+    },
+    {
+     "who": "CFO",
+     "panel": "Ground crew",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "148",
+      "pdf": "216"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Establish communications with ground crew;"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shut",
+   "title": "Shutdown Procedure",
+   "section": "2.2.55",
+   "pages": {
+    "ch": "148–151",
+    "pdf": "216–219"
+   },
+   "trigger": [
+    "Start the Shutdown Procedure after taxi is completed."
+   ],
+   "intro": [],
+   "who": "C / F/O",
+   "callouts": [],
+   "rows": [
+    {
+     "who": "CFO",
+     "panel": "Parking brake",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "148",
+      "pdf": "216"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Parking brake",
+       "val": "Set",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 385,
+         "y": 610
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 683,
+         "y": 2042
+        }
+       }
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify that the parking brake warning light is illuminated"
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "If parked on a sloped or slippery ramp or high winds are likely (thunderstorm or frontal passage, etc.), consideration should be given to leaving brakes set. “A” system pressure should be zero prior to releasing brakes to keep hydraulic fluid from transferring between systems."
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Electrical power",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "148",
+      "pdf": "216"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Electrical power – Set"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If APU power is needed:"
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify that the APU GENERATOR OFF BUS light is illuminated."
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "APU GENERATOR bus switches",
+       "val": "ON",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 465,
+         "y": 1815
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 646,
+         "y": 887
+        }
+       }
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify that the BUS OFF/SOURSE OFF lights are extinguished."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If external power is needed:"
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify that the GRD POWER AVAILABLE light is illuminated."
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "GRD POWER switch",
+       "val": "ON",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 460,
+         "y": 1635
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 666,
+         "y": 807
+        }
+       }
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify that the BUS OFF/SOURSE lights are extinguished."
+      }
+     ]
+    },
+    {
+     "who": "C",
+     "panel": "Engine start levers",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "149",
+      "pdf": "217"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Engine start levers",
+       "val": "CUTOFF",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 545,
+         "y": 520
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 760,
+         "y": 2056
+        }
+       }
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "Operate the engines at or near idle thrust for a minimum of three minutes before shutdown to thermally stabilize the engines and reduce undercowl soak-back temperatures. Taxi thrust can be considered idle thrust for this purpose."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "If idle reverse thrust or no reverse thrust is used during the landing rollout, the three minute period can begin when thrust is reduced to idle for landing."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "Routine cooldown times of less than three minutes before engine shutdown can cause engine degradation."
+      }
+     ]
+    },
+    {
+     "who": "C",
+     "panel": "If towing is needed",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "149",
+      "pdf": "217"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If towing is needed:"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Establish communications with ground handling personnel"
+      },
+      {
+       "k": "W",
+       "tag": "",
+       "text": "If the nose gear steering lockout pin is not installed and hydraulic system A is pressurized, any change to electrical or hydraulic power with the tow bar connected may cause unwanted tow bar movement."
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify that the nose gear steering lockout pin is installed, or, if the nose gear steering lockout pin is not used."
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "If towing is needed",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "149",
+      "pdf": "217"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "System A HYDRAULIC PUMP switches",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 912,
+         "y": 1440
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 857,
+         "y": 715
+        }
+       }
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify that the system A pump LOW PRESSURE lights are illuminated."
+      },
+      {
+       "k": "C",
+       "tag": "",
+       "text": "Do not hold or turn the nose wheel steering wheel during pushback or towing. This can damage the nose gear or the tow bar."
+      },
+      {
+       "k": "C",
+       "tag": "",
+       "text": "Do not use airplane brakes to stop the airplane during pushback or towing. This can damage the nose gear or the tow bar."
+      }
+     ]
+    },
+    {
+     "who": "C",
+     "panel": "If towing is needed",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "149",
+      "pdf": "217"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Set or release the parking brake as directed by ground handling personnel."
+      }
+     ]
+    },
+    {
+     "who": "-",
+     "panel": "Parking position",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "149",
+      "pdf": "217"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "WHEN A/C IS ON THE PARKING POSITION and parking brake is set, call “CABIN CREW, PARKING POSITION” for initiation Cabin Crew disarm doors procedure."
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "CABIN CREW, PARKING POSITION"
+      },
+      {
+       "k": "Q",
+       "tag": "",
+       "text": "Кто говорит «CABIN CREW, PARKING POSITION», в OM-B не указано (строка без колонки). ⚠ проверить"
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Passenger signs",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "149",
+      "pdf": "217"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "FASTEN BELTS switch",
+       "val": "AS NEEDED",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 717,
+         "y": 1650
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 782,
+         "y": 818
+        }
+       }
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "When AIRSTAIR built into aircraft and TTMAC < 41%:"
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "FASTEN BELTS switch",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 717,
+         "y": 1650
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 782,
+         "y": 818
+        }
+       }
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Standard procedures for passenger disembarkation are used."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If TTMAC ≥ 41%:"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Leave FASTEN BELTS Switch – ON"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Turn FASTEN BELTS Switch – OFF after START of unloading of the AFT cargo compartment"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "SPECIAL PROCEDURES FOR PASSENGER DISEMBARKATION shall be followed."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If TTMAC ≥ 46%:"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Leave FASTEN BELTS Switch – ON"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Turn FASTEN BELTS Switch – OFF after report of disembarkation of eight rear rows."
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "SPECIAL PROCEDURES FOR PASSENGER DISEMBARKATION shall be followed"
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "For details of SPECIAL PROCEDURES FOR PASSENGER DISEMBARKATION when either single or dual passenger stairs refer to OM-B chapter 7 “LOADING”."
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Anti collision light",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "149",
+      "pdf": "217"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "ANTI COLLISION light switch",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1125,
+         "y": 2075
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 960,
+         "y": 1002
+        }
+       }
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "At 10% N1 or below place the ANTI COLLISION light switch OFF."
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Fuel panel",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "FUEL PUMP switches",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 165,
+         "y": 1760
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 530,
+         "y": 900
+        }
+       }
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "Whenever the APU is operating, keep fuel under boost Left Fuel Pump pressure to the APU in order to extend the service life of the APU fuel control unit (AC power required)."
+      },
+      {
+       "k": "C",
+       "tag": "",
+       "text": "Do not use the center tank fuel pumps with the flight deck unattended."
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Galley power",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "CL",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(CL) GALLEY power switch",
+       "val": "As needed",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 485,
+         "y": 1170
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "IFE/PASS SEAT power",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "NG",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(NG) IFE/PASS SEAT power switch",
+       "val": "As needed",
+       "loc": {
+        "NG": {
+         "img": "ngovh",
+         "x": 712,
+         "y": 627
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Anti-ice",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "WING ANTI-ICE switch",
+       "val": "VERIFY OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 850,
+         "y": 1242
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 840,
+         "y": 635
+        }
+       }
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "ENGINE ANTI-ICE switches",
+       "val": "VERIFY OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 976,
+         "y": 1252
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 892,
+         "y": 635
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Hydraulic panel",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Hydraulic panel – Set"
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "ENGINE HYDRAULIC PUMPS switches",
+       "val": "ON",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 820,
+         "y": 1430,
+         "check": "Метка на ENG 1 (A); ENG 2 (B) — крайний правый в ряду."
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 825,
+         "y": 715,
+         "check": "Метка на ENG 1 (A); ENG 2 (B) — крайний правый в ряду."
+        }
+       }
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "ELECTRIC HYDRAULIC PUMPS switches",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 910,
+         "y": 1430
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 866,
+         "y": 715
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Recirculation fan",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "RECIRCULATION FAN switch",
+       "val": "As needed",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1290,
+         "y": 1345
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 961,
+         "y": 655
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Air conditioning",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "CL",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "(CL) Air conditioning PACK switches – Set"
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "One air conditioning PACK switch",
+       "val": "AUTO or as needed",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1115,
+         "y": 1480
+        }
+       }
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Other air conditioning PACK switch",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1300,
+         "y": 1480
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Air conditioning",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "NG",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(NG) Air conditioning PACK switches",
+       "val": "AUTO",
+       "loc": {
+        "NG": {
+         "img": "ngovh",
+         "x": 958,
+         "y": 717
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Isolation valve",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "CL",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(CL) ISOLATION VALVE switch",
+       "val": "AUTO",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1210,
+         "y": 1500
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Isolation valve",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "NG",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(NG) ISOLATION VALVE switch",
+       "val": "OPEN",
+       "loc": {
+        "NG": {
+         "img": "ngovh",
+         "x": 1000,
+         "y": 757
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Bleed air",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Engine BLEED air switches",
+       "val": "ON",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1110,
+         "y": 1640,
+         "check": "Метка на ENG 1 BLEED; ENG 2 BLEED — справа в том же ряду."
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 958,
+         "y": 780,
+         "check": "Метка на ENG 1 BLEED; ENG 2 BLEED — справа в том же ряду."
+        }
+       }
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "APU BLEED air switch",
+       "val": "ON",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1190,
+         "y": 1635
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 991,
+         "y": 780
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Exterior lights",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Exterior lights switches",
+       "val": "As needed",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1100,
+         "y": 2075
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 930,
+         "y": 1002
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "Flight director",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "FLIGHT DIRECTOR switches",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ip",
+         "x": 750,
+         "y": 95,
+         "check": "Метка на F/D switch стороны Captain на MCP; второй F/D — справа на MCP."
+        },
+        "NG": {
+         "img": "ngip",
+         "x": 780,
+         "y": 1175,
+         "check": "Метка на MCP; F/D switches — по краям MCP. ⚠ проверить"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Transponder",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "TRANSPONDER",
+       "val": "2000, then STBY",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 550,
+         "y": 1250
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 765,
+         "y": 2310
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "C",
+     "panel": "Parking brake",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "After the wheel chocks are in place:"
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Parking brake",
+       "val": "Release",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 385,
+         "y": 610
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 683,
+         "y": 2042
+        }
+       }
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "Do not release parking brake if there is any doubt that aircraft will not held stationary (stand is slippery, the “chocks on” signal is missing or etc.). However bear in mind that the gear fuse melt is possible after intense braking."
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "APU",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "APU switch",
+       "val": "As needed",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 530,
+         "y": 2095
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 696,
+         "y": 1015
+        }
+       }
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If not equipped with “delay off” feature, allow APU one minute cool down without electrical and pneumatic load before APU shut down."
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Flight deck door",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "150",
+      "pdf": "218"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Flight deck door (as installed)",
+       "val": "Unlock",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 830,
+         "y": 1765
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 930,
+         "y": 2510
+        }
+       }
+      },
+      {
+       "k": "V",
+       "tag": "",
+       "text": "Verify that the CABIN DOOR UNLOCKED light is illuminated."
+      },
+      {
+       "k": "N",
+       "tag": "",
+       "text": "To avoid the possibility of the shoulder harness buckles snapping back and inadvertently pulling circuit breakers, hold both straps before releasing and than allow the straps to retract slowly to the stowed position."
+      }
+     ]
+    },
+    {
+     "who": "C",
+     "panel": "SHUTDOWN checklist",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "SHUTDOWN CHECKLIST"
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "SHUTDOWN checklist",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Do the SHUTDOWN checklist"
+      }
+     ]
+    },
+    {
+     "who": "C",
+     "panel": "Technical Logbook",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Technical Logbook",
+       "val": "Fill out"
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Flight documentation",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Flight documentation",
+       "val": "Fill out"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Complete fill out of journey log and collect all flight documentation into the flight envelope."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "secure",
+   "title": "Secure Procedure",
+   "section": "2.2.56",
+   "pages": {
+    "ch": "151",
+    "pdf": "219"
+   },
+   "trigger": [
+    "After SCCM has reported “CABIN IS CLEAR” Start the Secure Procedure at the end of journey."
+   ],
+   "intro": [],
+   "who": "C / F/O",
+   "callouts": [],
+   "rows": [
+    {
+     "who": "FO",
+     "panel": "IRS",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "IRS mode selectors",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 462,
+         "y": 585
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 663,
+         "y": 290
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "CAB/UTIL power",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "NG",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(NG) CAB/UTIL power switch",
+       "val": "OFF",
+       "loc": {
+        "NG": {
+         "img": "ngovh",
+         "x": 678,
+         "y": 627
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "IFE/PASS SEAT power",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "NG",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(NG) IFE/PASS SEAT power switch",
+       "val": "OFF",
+       "loc": {
+        "NG": {
+         "img": "ngovh",
+         "x": 712,
+         "y": 627
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Galley power",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "CL",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(CL) GALLEY power switch",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 485,
+         "y": 1170
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Emergency exit lights",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "EMERGENCY EXIT LIGHTS switch",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 697,
+         "y": 1535
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 767,
+         "y": 770
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Window heat",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "WINDOW HEAT switches",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 900,
+         "y": 942
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 865,
+         "y": 492
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Air conditioning",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "Air conditioning PACK switches",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1115,
+         "y": 1480,
+         "check": "Метка на L PACK; R PACK — справа в том же ряду."
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 958,
+         "y": 717,
+         "check": "Метка на L PACK; R PACK — справа в том же ряду."
+        }
+       }
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "APU BLEED air switch",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 1190,
+         "y": 1635
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 991,
+         "y": 780
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "Airspeed bugs",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "CL",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(CL) AIRSPEED MARKERS (BUGS)",
+       "val": "“Bunch”",
+       "loc": {
+        "CL": {
+         "img": "ip",
+         "x": 188,
+         "y": 377
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "Altimeter",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "CL",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "(CL) ALTIMETER REFERENCE MARKERS",
+       "val": "zeroed",
+       "loc": {
+        "CL": {
+         "img": "ip",
+         "x": 545,
+         "y": 370
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "Clock",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "CLOCK",
+       "val": "Reset",
+       "loc": {
+        "CL": {
+         "img": "ip",
+         "x": 85,
+         "y": 500
+        },
+        "NG": {
+         "img": "ngip",
+         "x": 165,
+         "y": 1420
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "Flight deck lighting",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "FLIGHT DECK LIGHTING",
+       "val": "OFF/DIM"
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "EFIS, display unit, FMC",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "EFIS, DISPLAY UNIT, FMC",
+       "val": "DIM"
+      }
+     ]
+    },
+    {
+     "who": "B",
+     "panel": "Audio control panel",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "ACPs Transmitter Selector",
+       "val": "FLT/INT",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 165,
+         "y": 1440
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 630,
+         "y": 2270
+        }
+       }
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "ACPs Receiver Switches",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "aft",
+         "x": 165,
+         "y": 1440
+        },
+        "NG": {
+         "img": "ngped",
+         "x": 630,
+         "y": 2270
+        }
+       }
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Set all Audio Control Panels receiver switches to minimum volume and OFF."
+      }
+     ]
+    },
+    {
+     "who": "C",
+     "panel": "SECURE checklist",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Call:"
+      },
+      {
+       "k": "K",
+       "tag": "",
+       "text": "SECURE CHECKLIST"
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "SECURE checklist",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "Do the SECURE checklist"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "epd",
+   "title": "Electrical Power Down",
+   "section": "2.2.57",
+   "pages": {
+    "ch": "151",
+    "pdf": "219"
+   },
+   "trigger": [
+    "This procedure assumes Secure Procedure is complete"
+   ],
+   "intro": [],
+   "who": "F/O",
+   "callouts": [],
+   "rows": [
+    {
+     "who": "FO",
+     "panel": "APU / ground power",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If APU was operating:"
+      },
+      {
+       "k": "X",
+       "tag": "",
+       "text": "If not equipped with “delay off” feature, allow APU one minute cool down without electrical and pneumatic load before APU shut down."
+      },
+      {
+       "k": "A",
+       "tag": "",
+       "item": "APU switch and/or GRD POWER switch",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 530,
+         "y": 2095
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 696,
+         "y": 1015
+        }
+       }
+      },
+      {
+       "k": "N",
+       "tag": "CL",
+       "text": "(CL) Delay approximately 20 seconds after APU shutdown for the APU door to close to assure APU will start on the next flight."
+      },
+      {
+       "k": "N",
+       "tag": "NG",
+       "text": "(NG) Delay approximately 2 minutes after the APU GEN OFF BUS light extinguishes."
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "Electrical panel",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "BATERY switch",
+       "val": "OFF",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 395,
+         "y": 1157
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 632,
+         "y": 625
+        }
+       }
+      }
+     ]
+    },
+    {
+     "who": "FO",
+     "panel": "DC meter selector",
+     "mock": null,
+     "mockNG": null,
+     "page": {
+      "ch": "151",
+      "pdf": "219"
+     },
+     "tag": "",
+     "lines": [
+      {
+       "k": "A",
+       "tag": "",
+       "item": "DC Meter Selector",
+       "val": "out of BAT position",
+       "loc": {
+        "CL": {
+         "img": "ovh",
+         "x": 390,
+         "y": 1100,
+         "check": "DC meter selector — поворотный селектор над BAT switch на electrical panel."
+        },
+        "NG": {
+         "img": "ngovh",
+         "x": 632,
+         "y": 592,
+         "check": "DC meter selector — поворотный селектор под DC/AC дисплеем на electrical panel."
+        }
+       }
+      }
+     ]
+    }
+   ]
   }
  ],
  "checklists": {
@@ -18562,6 +21150,172 @@ window.OMB = {
       "item": "VHF NAV",
       "val": "FREQ___&X-CHEKED",
       "who": "L R"
+     }
+    ]
+   }
+  },
+  "shut": {
+   "phase": "shut",
+   "name": "SHUTDOWN",
+   "CL": {
+    "src": "Appendix 1 Normal Checklist B737-300/500 (Classic)",
+    "pdf": "417",
+    "page": "Page 1",
+    "items": [
+     {
+      "item": "FUEL PUMPS",
+      "val": "OFF",
+      "who": "R"
+     },
+     {
+      "item": "PITOT STATIC HEAT",
+      "val": "OFF",
+      "who": "R"
+     },
+     {
+      "item": "HYDRAULIC PANEL",
+      "val": "SET",
+      "who": "R"
+     },
+     {
+      "item": "FLAPS",
+      "val": "UP, NO LIGHTS",
+      "who": "R"
+     },
+     {
+      "item": "PARKING BRAKE",
+      "val": "AS REQUIRED",
+      "who": "L"
+     },
+     {
+      "item": "ENGINE START LEVERS",
+      "val": "CUTOFF",
+      "who": "L"
+     },
+     {
+      "item": "WEATHER RADAR",
+      "val": "OFF",
+      "who": "L R"
+     },
+     {
+      "item": "TRANSPONDER",
+      "val": "STBY 2000",
+      "who": "R"
+     }
+    ]
+   },
+   "NG": {
+    "src": "Appendix 3 Normal Checklist B737-700/800 (NG)",
+    "pdf": "422",
+    "page": "Page 6",
+    "items": [
+     {
+      "item": "FUEL PUMPS",
+      "val": "OFF",
+      "who": "R"
+     },
+     {
+      "item": "PROBE HEAT",
+      "val": "AUTO",
+      "who": "R"
+     },
+     {
+      "item": "HYDRAULIC PANEL",
+      "val": "SET",
+      "who": "R"
+     },
+     {
+      "item": "FLAPS",
+      "val": "UP, NO LIGHTS",
+      "who": "R"
+     },
+     {
+      "item": "PARKING BRAKE",
+      "val": "AS REQUIRED",
+      "who": "L"
+     },
+     {
+      "item": "ENGINE START LEVERS",
+      "val": "CUTOFF",
+      "who": "L"
+     },
+     {
+      "item": "WEATHER RADAR",
+      "val": "OFF",
+      "who": "L R"
+     },
+     {
+      "item": "TRANSPONDER",
+      "val": "STBY 2000",
+      "who": "R"
+     }
+    ]
+   }
+  },
+  "secure": {
+   "phase": "secure",
+   "name": "SECURE",
+   "CL": {
+    "src": "Appendix 1 Normal Checklist B737-300/500 (Classic)",
+    "pdf": "417",
+    "page": "Page 1",
+    "items": [
+     {
+      "item": "IRS MODE SELECTORS",
+      "val": "OFF",
+      "who": "R"
+     },
+     {
+      "item": "EMERGENCY EXIT LIGHTS",
+      "val": "OFF",
+      "who": "R"
+     },
+     {
+      "item": "WINDOW HEAT",
+      "val": "OFF",
+      "who": "R"
+     },
+     {
+      "item": "PACKS",
+      "val": "OFF",
+      "who": "R"
+     },
+     {
+      "item": "APU/GROUND POWER",
+      "val": "OFF",
+      "who": "R"
+     },
+     {
+      "item": "BATTERY (20 sec delay)",
+      "val": "OFF",
+      "who": "R"
+     }
+    ]
+   },
+   "NG": {
+    "src": "Appendix 3 Normal Checklist B737-700/800 (NG)",
+    "pdf": "422",
+    "page": "Page 6",
+    "items": [
+     {
+      "item": "IRS MODE SELECTORS",
+      "val": "OFF",
+      "who": "R"
+     },
+     {
+      "item": "EMERGENCY EXIT LIGHTS",
+      "val": "OFF",
+      "who": "R"
+     },
+     {
+      "item": "WINDOW HEAT",
+      "val": "OFF",
+      "who": "R"
+     },
+     {
+      "item": "PACKS",
+      "val": "OFF",
+      "who": "R"
      }
     ]
    }

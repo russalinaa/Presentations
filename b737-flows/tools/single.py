@@ -16,7 +16,9 @@ def raw(path, mime):
 # original resolution, no re-compression (Classic: 93-quality JPEG renders of the PDFs; NG: original PNG)
 imgs = {'clovh': raw(site / 'img/cl-ovh.jpg', 'image/jpeg'), 'clip': raw(site / 'img/cl-ip.jpg', 'image/jpeg'),
         'claft': raw(site / 'img/cl-aft.jpg', 'image/jpeg'), 'ng': raw(site / 'img/ng-all.png', 'image/png')}
-js = 'window.IMG = {' + ','.join(f'"{k}":"{v}"' for k, v in imgs.items()) + '};'
+sch = sorted((site / 'schemes').glob('s*.jpg'))
+js = 'window.SCHEMES = [' + ','.join('"' + raw(f, 'image/jpeg') + '"' for f in sch) + '];\n'
+js += 'window.IMG = {' + ','.join(f'"{k}":"{v}"' for k, v in imgs.items()) + '};'
 data = (site / 'data.js').read_text() + '\n' + (site / 'map.js').read_text() + '\n' + js
 html = (site / 'app.html').read_text().replace('<!--DATA-->', '<script>\n' + data.replace('</script', '<\\/script') + '\n</script>')
 assert 'src=' not in html.replace('href="\' + IMG', '').split('<!--')[0] or True

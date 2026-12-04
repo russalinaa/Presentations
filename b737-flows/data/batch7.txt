@@ -1,0 +1,278 @@
+# OM-B SCAT B737 CL-NG, Issue 06 Rev 01. Chapter 2 page = PDF page - 68.
+# Batch 7: After Landing (2.2.53), Parking (2.2.54), Shutdown (2.2.55), Secure (2.2.56), Electrical Power Down (2.2.57)
+
+#PHASE aland | After Landing Procedure | 2.2.53 | 147
+@trigger Start the After Landing Procedure when clear of the active runway and SPEEDBRAKE is retracted.
+@intro The aircraft that is exiting or crossing a runway is considered to be “clear” when all parts of that aircraft are beyond the runway side stripe marking.
+@intro If instructions have not been received from ATC, stop the aircraft after clearing the runway, contact ATC and obtain taxi clearance.
+@who C / F/O
+== - | Engine cooldown | - | 147
+N Engine cooldown recommendations: Run the engines for at least 3 minutes. Use a thrust setting normally used for taxi operations. Routine cooldown times less than 3 minutes are not recommended.
+== C | Speedbrake | - | 147
+X When Captain moves the SPEEDBRAKE lever is DOWN or call:
+A SPEEDBRAKE lever || DOWN
+K AFTER LANDING PROCEDURE
+X When Captain moves the SPEEDBRAKE lever is DOWN and active runway is vacated or call:
+K AFTER LANDING PROCEDURE
+== FO | Speedbrake | - | 147
+X Do AFTER LANDING PROCEDURE
+V Verify that SPEEDBRAKE lever is DOWN and start AFTER LANDING PROCEDURE
+== FO | Probe heat | - | 147
+A PITOT STATIC/PROBE HEAT switches || AUTO
+Q В OM-B: «Set the PITOT STATIC/PROBE HEAT switches to AUTO». На Classic-макете у PITOT STATIC HEAT положения OFF/ON, AUTO нет. Перенесено дословно. ⚠ проверить
+== FO | Landing lights | - | 147
+A RETRACTABLE LANDING light switches or OUTBOARD LANDING light switches (if required) (as installed) || OFF
+A LANDING light switches or INBOARD LANDING light switches or FIXED LANDING light switches (as installed) || OFF
+== FO | Taxi light | - | 147
+A TAXI light switch || ON
+== FO | Flight/Ground switch | - | 147
+A Flight/Ground switch || GRD (as installed)
+== B | Exterior lights | - | 147
+X Crew sets the exterior lights as needed.
+== FO | Engine start switches | - | 147
+A ENGINE START switches || OFF
+N If the Engine Anti–Ice system is operating - leave ENGINE START switches ON until engines shutdown and Engine Anti–Ice system is OFF.
+== FO | Strobe light | - | 147
+A STROBE light switch || OFF/STEADY
+== FO | Autobrake | - | 147
+A AUTOBRAKE selector || OFF
+== FO | Flap lever | - | 147
+A Flap Lever || UP (“15” if ice/slush accumulation possibility exists)
+== FO | Stabilizer trim | - | 147
+A Stabilizer Trim || 5 units (for -800 shall be set 4 units)
+== FO | Weather radar | - | 147
+A Weather radars (WXR/TERR) || OFF
+== FO | Transponder | - | 147
+A Transponder || Set as needed
+X Maintain assigned code till arrival to the parking stand and select an active transponder setting (XPNDR or ALT ON as installed), but not a TCAS mode.
+== FO | APU | - | 147
+A APU || Start (consider best time for start)
+== FO | ISFD | - | 147 | NG
+A (NG) ISFD APP button || PUSH
+== FO | Standby horizon | - | 147 | CL
+A (CL) Standby Horizon approach mode selector || OFF
+== C | Verify | - | 147
+X Verify After Landing procedural steps are completed
+
+#PHASE park | Parking Procedure | 2.2.54 | 148
+@trigger After the After Landing Procedure, during taxi in to the parking stand.
+@who C / F/O
+== - | Stand entry | - | 148
+N Do not enter the stand if automatic stand entry guidance system is switched off or does not display correct information or ground marshaller is not present.
+== B | Taxi in | - | 148
+X During taxi in, LP monitors area in the front and left of the aircraft and RP keeps constant watch of the right side looking for the traffic and obstacles.
+== CFO | If the aircraft must be towed (pushed back) to its parking stand | - | 148
+N If the aircraft must be towed (pushed back) to its parking stand, use the following procedure:
+X If expecting towing or pushback make announcement (C or FO) “CABIN CREW EXPECT PUSHBACK” by PA;
+K CABIN CREW EXPECT PUSHBACK
+== CFO | APU on busses | - | 148
+X Ensure that the APU is started and on busses;
+== CFO | Parking brake | - | 148
+X Stop the aircraft and set the parking brake;
+A Parking brake || Set
+== CFO | Engines | - | 148
+A Both engines || Shut down
+== CFO | Hydraulic panel | - | 148
+A Both hydraulic system A pumps || OFF
+V Ensure that system A hydraulic pressure drops to zero;
+== CFO | Ground crew | - | 148
+X Establish communications with ground crew;
+
+#PHASE shut | Shutdown Procedure | 2.2.55 | 148–151
+@trigger Start the Shutdown Procedure after taxi is completed.
+@who C / F/O
+== CFO | Parking brake | - | 148
+A Parking brake || Set
+V Verify that the parking brake warning light is illuminated
+N If parked on a sloped or slippery ramp or high winds are likely (thunderstorm or frontal passage, etc.), consideration should be given to leaving brakes set. “A” system pressure should be zero prior to releasing brakes to keep hydraulic fluid from transferring between systems.
+== FO | Electrical power | - | 148
+X Electrical power – Set
+X If APU power is needed:
+V Verify that the APU GENERATOR OFF BUS light is illuminated.
+A APU GENERATOR bus switches || ON
+V Verify that the BUS OFF/SOURSE OFF lights are extinguished.
+X If external power is needed:
+V Verify that the GRD POWER AVAILABLE light is illuminated.
+A GRD POWER switch || ON
+V Verify that the BUS OFF/SOURSE lights are extinguished.
+== C | Engine start levers | - | 149
+A Engine start levers || CUTOFF
+N Operate the engines at or near idle thrust for a minimum of three minutes before shutdown to thermally stabilize the engines and reduce undercowl soak-back temperatures. Taxi thrust can be considered idle thrust for this purpose.
+N If idle reverse thrust or no reverse thrust is used during the landing rollout, the three minute period can begin when thrust is reduced to idle for landing.
+N Routine cooldown times of less than three minutes before engine shutdown can cause engine degradation.
+== C | If towing is needed | - | 149
+X If towing is needed:
+X Establish communications with ground handling personnel
+W If the nose gear steering lockout pin is not installed and hydraulic system A is pressurized, any change to electrical or hydraulic power with the tow bar connected may cause unwanted tow bar movement.
+V Verify that the nose gear steering lockout pin is installed, or, if the nose gear steering lockout pin is not used.
+== FO | If towing is needed | - | 149
+A System A HYDRAULIC PUMP switches || OFF
+V Verify that the system A pump LOW PRESSURE lights are illuminated.
+C Do not hold or turn the nose wheel steering wheel during pushback or towing. This can damage the nose gear or the tow bar.
+C Do not use airplane brakes to stop the airplane during pushback or towing. This can damage the nose gear or the tow bar.
+== C | If towing is needed | - | 149
+X Set or release the parking brake as directed by ground handling personnel.
+== - | Parking position | - | 149
+X WHEN A/C IS ON THE PARKING POSITION and parking brake is set, call “CABIN CREW, PARKING POSITION” for initiation Cabin Crew disarm doors procedure.
+K CABIN CREW, PARKING POSITION
+Q Кто говорит «CABIN CREW, PARKING POSITION», в OM-B не указано (строка без колонки). ⚠ проверить
+== FO | Passenger signs | - | 149
+A FASTEN BELTS switch || AS NEEDED
+X When AIRSTAIR built into aircraft and TTMAC < 41%:
+A FASTEN BELTS switch || OFF
+X Standard procedures for passenger disembarkation are used.
+X If TTMAC ≥ 41%:
+X Leave FASTEN BELTS Switch – ON
+X Turn FASTEN BELTS Switch – OFF after START of unloading of the AFT cargo compartment
+X SPECIAL PROCEDURES FOR PASSENGER DISEMBARKATION shall be followed.
+X If TTMAC ≥ 46%:
+X Leave FASTEN BELTS Switch – ON
+X Turn FASTEN BELTS Switch – OFF after report of disembarkation of eight rear rows.
+X SPECIAL PROCEDURES FOR PASSENGER DISEMBARKATION shall be followed
+N For details of SPECIAL PROCEDURES FOR PASSENGER DISEMBARKATION when either single or dual passenger stairs refer to OM-B chapter 7 “LOADING”.
+== FO | Anti collision light | - | 149
+A ANTI COLLISION light switch || OFF
+V At 10% N1 or below place the ANTI COLLISION light switch OFF.
+== FO | Fuel panel | - | 150
+A FUEL PUMP switches || OFF
+N Whenever the APU is operating, keep fuel under boost Left Fuel Pump pressure to the APU in order to extend the service life of the APU fuel control unit (AC power required).
+C Do not use the center tank fuel pumps with the flight deck unattended.
+== FO | Galley power | - | 150 | CL
+A (CL) GALLEY power switch || As needed
+== FO | IFE/PASS SEAT power | - | 150 | NG
+A (NG) IFE/PASS SEAT power switch || As needed
+== FO | Anti-ice | - | 150
+A WING ANTI-ICE switch || VERIFY OFF
+A ENGINE ANTI-ICE switches || VERIFY OFF
+== FO | Hydraulic panel | - | 150
+X Hydraulic panel – Set
+A ENGINE HYDRAULIC PUMPS switches || ON
+A ELECTRIC HYDRAULIC PUMPS switches || OFF
+== FO | Recirculation fan | - | 150
+A RECIRCULATION FAN switch || As needed
+== FO | Air conditioning | - | 150 | CL
+X (CL) Air conditioning PACK switches – Set
+A One air conditioning PACK switch || AUTO or as needed
+A Other air conditioning PACK switch || OFF
+== FO | Air conditioning | - | 150 | NG
+A (NG) Air conditioning PACK switches || AUTO
+== FO | Isolation valve | - | 150 | CL
+A (CL) ISOLATION VALVE switch || AUTO
+== FO | Isolation valve | - | 150 | NG
+A (NG) ISOLATION VALVE switch || OPEN
+== FO | Bleed air | - | 150
+A Engine BLEED air switches || ON
+A APU BLEED air switch || ON
+== FO | Exterior lights | - | 150
+A Exterior lights switches || As needed
+== B | Flight director | - | 150
+A FLIGHT DIRECTOR switches || OFF
+== FO | Transponder | - | 150
+A TRANSPONDER || 2000, then STBY
+== C | Parking brake | - | 150
+X After the wheel chocks are in place:
+A Parking brake || Release
+N Do not release parking brake if there is any doubt that aircraft will not held stationary (stand is slippery, the “chocks on” signal is missing or etc.). However bear in mind that the gear fuse melt is possible after intense braking.
+== FO | APU | - | 150
+A APU switch || As needed
+X If not equipped with “delay off” feature, allow APU one minute cool down without electrical and pneumatic load before APU shut down.
+== FO | Flight deck door | - | 150
+A Flight deck door (as installed) || Unlock
+V Verify that the CABIN DOOR UNLOCKED light is illuminated.
+N To avoid the possibility of the shoulder harness buckles snapping back and inadvertently pulling circuit breakers, hold both straps before releasing and than allow the straps to retract slowly to the stowed position.
+== C | SHUTDOWN checklist | - | 151
+X Call:
+K SHUTDOWN CHECKLIST
+== FO | SHUTDOWN checklist | - | 151
+X Do the SHUTDOWN checklist
+== C | Technical Logbook | - | 151
+A Technical Logbook || Fill out
+== FO | Flight documentation | - | 151
+A Flight documentation || Fill out
+X Complete fill out of journey log and collect all flight documentation into the flight envelope.
+
+#CHECKLIST shut | SHUTDOWN
+@CL Appendix 1 Normal Checklist B737-300/500 (Classic) | 417 | Page 1
+FUEL PUMPS | OFF | R
+PITOT STATIC HEAT | OFF | R
+HYDRAULIC PANEL | SET | R
+FLAPS | UP, NO LIGHTS | R
+PARKING BRAKE | AS REQUIRED | L
+ENGINE START LEVERS | CUTOFF | L
+WEATHER RADAR | OFF | L R
+TRANSPONDER | STBY 2000 | R
+@NG Appendix 3 Normal Checklist B737-700/800 (NG) | 422 | Page 6
+FUEL PUMPS | OFF | R
+PROBE HEAT | AUTO | R
+HYDRAULIC PANEL | SET | R
+FLAPS | UP, NO LIGHTS | R
+PARKING BRAKE | AS REQUIRED | L
+ENGINE START LEVERS | CUTOFF | L
+WEATHER RADAR | OFF | L R
+TRANSPONDER | STBY 2000 | R
+
+#PHASE secure | Secure Procedure | 2.2.56 | 151
+@trigger After SCCM has reported “CABIN IS CLEAR” Start the Secure Procedure at the end of journey.
+@who C / F/O
+== FO | IRS | - | 151
+A IRS mode selectors || OFF
+== FO | CAB/UTIL power | - | 151 | NG
+A (NG) CAB/UTIL power switch || OFF
+== FO | IFE/PASS SEAT power | - | 151 | NG
+A (NG) IFE/PASS SEAT power switch || OFF
+== FO | Galley power | - | 151 | CL
+A (CL) GALLEY power switch || OFF
+== FO | Emergency exit lights | - | 151
+A EMERGENCY EXIT LIGHTS switch || OFF
+== FO | Window heat | - | 151
+A WINDOW HEAT switches || OFF
+== FO | Air conditioning | - | 151
+A Air conditioning PACK switches || OFF
+A APU BLEED air switch || OFF
+== B | Airspeed bugs | - | 151 | CL
+A (CL) AIRSPEED MARKERS (BUGS) || “Bunch”
+== B | Altimeter | - | 151 | CL
+A (CL) ALTIMETER REFERENCE MARKERS || zeroed
+== B | Clock | - | 151
+A CLOCK || Reset
+== B | Flight deck lighting | - | 151
+A FLIGHT DECK LIGHTING || OFF/DIM
+== B | EFIS, display unit, FMC | - | 151
+A EFIS, DISPLAY UNIT, FMC || DIM
+== B | Audio control panel | - | 151
+A ACPs Transmitter Selector || FLT/INT
+A ACPs Receiver Switches || OFF
+X Set all Audio Control Panels receiver switches to minimum volume and OFF.
+== C | SECURE checklist | - | 151
+X Call:
+K SECURE CHECKLIST
+== FO | SECURE checklist | - | 151
+X Do the SECURE checklist
+
+#CHECKLIST secure | SECURE
+@CL Appendix 1 Normal Checklist B737-300/500 (Classic) | 417 | Page 1
+IRS MODE SELECTORS | OFF | R
+EMERGENCY EXIT LIGHTS | OFF | R
+WINDOW HEAT | OFF | R
+PACKS | OFF | R
+APU/GROUND POWER | OFF | R
+BATTERY (20 sec delay) | OFF | R
+@NG Appendix 3 Normal Checklist B737-700/800 (NG) | 422 | Page 6
+IRS MODE SELECTORS | OFF | R
+EMERGENCY EXIT LIGHTS | OFF | R
+WINDOW HEAT | OFF | R
+PACKS | OFF | R
+
+#PHASE epd | Electrical Power Down | 2.2.57 | 151
+@trigger This procedure assumes Secure Procedure is complete
+@who F/O
+== FO | APU / ground power | - | 151
+X If APU was operating:
+X If not equipped with “delay off” feature, allow APU one minute cool down without electrical and pneumatic load before APU shut down.
+A APU switch and/or GRD POWER switch || OFF
+[CL] N (CL) Delay approximately 20 seconds after APU shutdown for the APU door to close to assure APU will start on the next flight.
+[NG] N (NG) Delay approximately 2 minutes after the APU GEN OFF BUS light extinguishes.
+== FO | Electrical panel | - | 151
+A BATERY switch || OFF
+== FO | DC meter selector | - | 151
+A DC Meter Selector || out of BAT position
