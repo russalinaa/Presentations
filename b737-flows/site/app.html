@@ -18,7 +18,7 @@ body { font-family: var(--font); color: var(--ink); background: var(--bg); font-
 button { font: inherit; cursor: pointer; color: inherit; }
 svg text { font-family: var(--font); }
 
-.top { position: fixed; inset: 0 0 auto 0; height: 56px; z-index: 40; background: var(--navy); color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+.top { position: fixed; inset: auto 0 0 0; height: calc(56px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px) !important; box-shadow: 0 -2px 10px rgba(0,0,0,.25); z-index: 40; background: var(--navy); color: #fff; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
 .brand { font-weight: 700; font-size: 17px; white-space: nowrap; }
 .brand small { display: block; font-weight: 400; font-size: 11px; color: #a9bbdc; }
 .tabs { display: flex; gap: 3px; margin-left: auto; background: rgba(255,255,255,.1); padding: 3px; border-radius: 10px; }
@@ -27,7 +27,7 @@ svg text { font-family: var(--font); }
 .qbtn { border: 1px solid rgba(255,255,255,.35); background: none; color: #fff; border-radius: 8px; padding: 7px 10px; font-weight: 600; font-size: 14px; white-space: nowrap; }
 body.quizmode .qbtn { background: var(--hl); color: var(--navy); border-color: var(--hl); }
 
-#view { position: fixed; inset: 56px 0 0 0; }
+#view { position: fixed; inset: 0 0 calc(56px + env(safe-area-inset-bottom, 0px)) 0; }
 #mapWrap { position: absolute; inset: 0; touch-action: none; cursor: grab; background: #fbfbf7; }
 #map { width: 100%; height: 100%; display: block; }
 .zoom { position: absolute; left: 12px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
@@ -36,7 +36,7 @@ body.quizmode .qbtn { background: var(--hl); color: var(--navy); border-color: v
 .legend span { display: flex; gap: 8px; align-items: center; } .legend i { display: inline-block; width: 22px; height: 10px; border-radius: 3px; }
 .node { cursor: pointer; } .node:hover .hlr { fill: #ffd23d; }
 
-.page { position: fixed; inset: 56px 0 0 0; overflow: auto; padding: 20px; display: none; }
+.page { position: fixed; inset: 0 0 calc(56px + env(safe-area-inset-bottom, 0px)) 0; overflow: auto; padding: 20px; display: none; }
 .page.on { display: block; }
 .page h1 { font-size: 26px; margin-bottom: 8px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
@@ -47,9 +47,10 @@ table.diff { width: 100%; border-collapse: collapse; background: #fff; }
 .diff td.c { background: #f5f1fd; } .diff td.n { background: #eef9fa; }
 
 /* ===== procedure viewer ===== */
-#proc { position: fixed; inset: 56px 0 0 0; z-index: 30; background: #e9edf4; overflow: auto; display: none; -webkit-overflow-scrolling: touch; }
+#proc { position: fixed; inset: 0 0 calc(56px + env(safe-area-inset-bottom, 0px)) 0; z-index: 30; background: #e9edf4; overflow: auto; display: none; -webkit-overflow-scrolling: touch; }
 #proc.open { display: block; }
-.pbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; background: #fff; border-bottom: 1px solid var(--line); }
+.pbar { position: fixed; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom, 0px)); z-index: 35; box-shadow: 0 -2px 8px rgba(0,0,0,.12); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 12px; background: #fff; border-top: 1px solid var(--line); }
+#proc { padding-bottom: 110px; }
 .pbar b { font-size: 15px; margin-right: auto; }
 .pbar button { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 600; }
 .pbar button.dark { background: var(--navy); color: #fff; border-color: var(--navy); }
