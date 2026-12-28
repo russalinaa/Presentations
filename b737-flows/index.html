@@ -85,6 +85,7 @@ body.quizmode .plate:not(.shown) .qvbg { fill: #dfe6f3; }
 body.print { overflow: visible; background: #fff; }
 body.print .top, body.print .pbar, body.print #view { display: none !important; }
 body.print #proc { position: static; display: block; background: #fff; overflow: visible; }
+body.print .cheatfirst { break-after: page; }
 body.print .slide { margin: 0; padding: 0; max-width: none; break-after: page; }
 body.print .slide svg { box-shadow: none; border-radius: 0; width: 100%; height: auto; max-height: 188mm; }
 body.print .txt { max-width: none; padding: 0; }
@@ -22650,7 +22651,7 @@ function lineHTML(l) {
   var nm = { N: 'NOTE', C: 'CAUTION', W: 'WARNING', Q: '⚠ проверить' }[l.k];
   return '<div class="bx ' + l.k + '">' + b + '<b>' + nm + '</b> ' + esc(l.text) + '</div>';
 }
-function textHTML(ph, t, open) {
+function textHTML(ph, t, open, part) {
   var rows = rowsFor(ph, t, true);
   var steps = rows.map(function (r) { var w = ROLE[r.who] || ROLE['-']; return '<div class="st"><span class="n" style="background:' + w[1] + '">' + r.n + '</span><div><b>' + badge(r.tag) + esc(r.panel) + '</b>' + r.lines.map(lineHTML).join('') + '</div><div class="r">' + w[0] + '<br>стр. ' + r.page.ch + ' · PDF ' + r.page.pdf + '</div></div>'; }).join('');
   var calls = [];
@@ -22672,7 +22673,9 @@ function textHTML(ph, t, open) {
       return '<tr><td>' + who + '</td><td colspan="2" class="x">' + tg + esc(l.text) + '</td><td class="p">' + (i ? '' : esc(w[0]) + ' · ' + r.page.ch) + '</td></tr>';
     }).join('');
   }).join('') + '</table>';
-  return '<details class="sec" open><summary>✋ Кратко: что делать руками (дословно OM-B ' + esc(ph.section) + ')</summary><div class="sb">' + cheat + '</div></details>' +
+  var cheatH = '<details class="sec" open><summary>✋ Кратко: что делать руками (дословно OM-B ' + esc(ph.section) + ')</summary><div class="sb">' + cheat + '</div></details>';
+  if (part === 'cheat') return cheatH;
+  return (part === 'rest' ? '' : cheatH) +
     '<details class="sec"' + o + '><summary>Полный текст OM-B ' + esc(ph.section) + ', стр. ' + esc(ph.pages.ch) + ' (с проверками ламп и NOTE)</summary><div class="sb"><p style="margin:6px 0 10px"><b>Когда:</b> ' + esc(ph.trigger.join(' ')) + '<br><b>Кто:</b> ' + esc(ph.who) + (ph.intro.length ? '<br>' + esc(ph.intro.join(' ')) : '') + '</p>' + steps + '</div></details>' +
     '<details class="sec"' + o + '><summary>Callouts</summary><div class="sb">' + (calls.length ? calls.map(function (c) { return '<div class="ln">' + c + '</div>'; }).join('') : '<div class="none">В тексте OM-B ' + esc(ph.section) + ' callouts нет.</div>') + '</div></details>' +
     '<details class="sec"' + o + '><summary>Checklist</summary><div class="sb">' + (ck ? '<p>' + esc(ck.src) + ' · PDF ' + esc(ck.pdf) + '</p>' + ck.items.map(function (x) { return '<div class="ln a">' + esc(x.item) + ' …… <span class="v">' + esc(x.val) + '</span> · ' + esc(x.who) + '</div>'; }).join('') : '<div class="none">OM-B не указывает checklist для этой процедуры.</div>') + '</div></details>' +
@@ -22862,8 +22865,9 @@ function openProc(id) {
     if (ph) h += '<div class="txt">' + textHTML(ph, type, false) + '</div>';
   } else {
     var S = procSlides(ph, type);
+    h += '<div class="txt">' + textHTML(ph, type, false, 'cheat') + '</div>';
     h += S.svgs.map(function (s, i) { return '<div class="slide" id="sl' + i + '">' + s + '</div>'; }).join('');
-    h += '<div class="txt">' + textHTML(ph, type, false) + '</div>';
+    h += '<div class="txt">' + textHTML(ph, type, false, 'rest') + '</div>';
   }
   el.innerHTML = h; el.classList.add('open'); el.scrollTop = 0;
   try { history.replaceState(null, '', '#' + type + '/' + id); } catch (e) {}
@@ -22937,7 +22941,7 @@ if (Q.print) {
   } else {
     var ph = phase(Q.only || 'epu'), el = document.getElementById('proc'), mc = mapCard(Q.only || 'epu', Q.print), mt = META(Q.only || 'epu');
     if (!ph) el.innerHTML = '<h2 style="margin:10px 20px">' + esc(mt.t) + ' · OM-B ' + esc(mt.sec) + ' · стр. ' + esc(mt.ch) + '</h2>' + mc;
-    else { var S = procSlides(ph, Q.print); el.innerHTML = mc + S.svgs.map(function (s) { return '<div class="slide">' + s + '</div>'; }).join('') + '<div class="txt">' + textHTML(ph, Q.print, true) + '</div>'; }
+    else { var S = procSlides(ph, Q.print); el.innerHTML = mc + '<div class="txt cheatfirst">' + textHTML(ph, Q.print, true, 'cheat') + '</div>' + S.svgs.map(function (s) { return '<div class="slide">' + s + '</div>'; }).join('') + '<div class="txt">' + textHTML(ph, Q.print, true, 'rest') + '</div>'; }
   }
   window.__ready = true;
   return;
